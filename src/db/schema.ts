@@ -122,9 +122,9 @@ export const userPreferences = pgTable("user_preferences", {
   userId: text("user_id")
     .primaryKey()
     .references(() => user.id, { onDelete: "cascade" }),
-  /** Giorni di anticipo predefiniti per avviso riordino prima dell'esaurimento */
+  /** Default lead days before stock depletion to trigger a reorder alert */
   defaultReorderLeadDays: integer("default_reorder_lead_days").notNull().default(7),
-  /** Giorni di anticipo per avviso scadenza scatole */
+  /** Days in advance to warn about expiring medication boxes */
   expiryWarningDays: integer("expiry_warning_days").notNull().default(14),
   timezone: text("timezone").notNull().default("Europe/Rome"),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
@@ -139,12 +139,12 @@ export const medications = pgTable(
       .references(() => user.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
     activeIngredient: text("active_ingredient"),
-    /** Es. "500 mg", "50 mcg", "20 mg/ml" */
+    /** E.g. "500 mg", "50 mcg", "20 mg/ml" */
     dosage: text("dosage").notNull(),
     unitType: medicationUnitEnum("unit_type").notNull().default("pill"),
-    /** Unità standard per scatola/confezione (es. 30 pillole, 600 gocce) */
+    /** Standard units per box/package (e.g. 30 pills, 600 drops) */
     unitsPerBox: doublePrecision("units_per_box").notNull(),
-    /** Override opzionale dei giorni di anticipo per singolo farmaco */
+    /** Optional per-medication override for reorder lead days */
     reorderLeadDays: integer("reorder_lead_days"),
     notes: text("notes"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
@@ -189,7 +189,7 @@ export const therapies = pgTable(
     description: text("description"),
     isActive: boolean("is_active").notNull().default(true),
     startDate: date("start_date").notNull(),
-    /** Null = terapia continuativa / cronica */
+    /** Null = ongoing / chronic therapy */
     endDate: date("end_date"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at").notNull().defaultNow(),
@@ -207,14 +207,14 @@ export const therapyItems = pgTable(
     medicationId: uuid("medication_id")
       .notNull()
       .references(() => medications.id, { onDelete: "cascade" }),
-    /** Quantità da assumere (es. 1, 0.5, 15 gocce) */
+    /** Dose amount to take (e.g. 1, 0.5, 15 drops) */
     doseAmount: doublePrecision("dose_amount").notNull(),
     timeSlot: timeSlotEnum("time_slot").notNull(),
-    /** Etichetta personalizzata quando timeSlot = "custom" */
+    /** Custom label when timeSlot = "custom" */
     customTimeLabel: text("custom_time_label"),
-    /** Orario opzionale in formato "HH:mm" (es. "08:00") */
+    /** Optional scheduled time in "HH:mm" format (e.g. "08:00") */
     scheduledTime: text("scheduled_time"),
-    /** Giorni della settimana ISO (1 = Lunedì ... 7 = Domenica) */
+    /** ISO days of the week (1 = Monday ... 7 = Sunday) */
     daysOfWeek: integer("days_of_week")
       .array()
       .notNull()

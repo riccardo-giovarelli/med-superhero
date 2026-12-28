@@ -1,0 +1,10 @@
+{
+  "badge": "Multilingual enabled",
+  "title": "Manage medications, stock, and therapies with peace of mind",
+  "subtitle": "Med Superhero's multilingual foundation is ready for Italian and English.",
+  "description": "Your language preference is stored in a cookie without adding locale prefixes to app URLs, with automatic detection from your browser language on first visit.",
+  "statusTitle": "Current setup",
+  "statusDescription": "Active language persisted via cookie with fallback to the browser Accept-Language header.",
+  "nextStepTitle": "Next step",
+  "nextStepDescription": "Implement login, registration, and the authenticated app shell on a dedicated branch."
+}

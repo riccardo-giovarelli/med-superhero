@@ -5,13 +5,13 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Med Superhero",
     short_name: "MedSuperhero",
     description:
-      "Gestisci le tue terapie, le scorte dei farmaci, le scadenze e gli avvisi di riordino.",
+      "Manage your therapies, medication stock, expiration dates, and reorder alerts.",
     start_url: "/",
     display: "standalone",
     orientation: "portrait",
     background_color: "#f8fafc",
     theme_color: "#0f766e",
-    lang: "it",
+    lang: "en",
     icons: [
       {
         src: "/icons/icon-192.png",

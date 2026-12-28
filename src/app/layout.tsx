@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { IntlProvider } from "@/components/IntlProvider/IntlProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Med Superhero",
   },
   description:
-    "Gestione personale di terapie, scorte farmaci, scadenze e avvisi di riordino.",
+    "Personal management of therapies, medication stock, expiration dates, and reorder alerts.",
   applicationName: "Med Superhero",
   appleWebApp: {
     capable: true,
@@ -44,11 +46,14 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="it"
+      lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        {children}
+        <Suspense fallback={null}>
+          <IntlProvider>{children}</IntlProvider>
+        </Suspense>
       </body>
     </html>
   );

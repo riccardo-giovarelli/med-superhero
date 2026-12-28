@@ -30,7 +30,7 @@ export async function sendPushNotification(
   payload: PushPayload
 ) {
   if (!ensureVapidConfigured()) {
-    throw new Error("Chiavi VAPID non configurate nelle variabili d'ambiente.");
+    throw new Error("VAPID keys are not configured in environment variables.");
   }
 
   return webpush.sendNotification(

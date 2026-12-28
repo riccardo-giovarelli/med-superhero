@@ -11,7 +11,7 @@ self.addEventListener("push", (event) => {
 
   let data = {
     title: "Med Superhero",
-    body: "Controlla la scorta dei tuoi farmaci.",
+    body: "Check your medication stock.",
     url: "/",
     tag: "med-superhero-alert",
   };

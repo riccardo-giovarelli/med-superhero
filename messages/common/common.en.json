@@ -1,0 +1,11 @@
+{
+  "appName": "Med Superhero",
+  "loading": "Loading...",
+  "save": "Save",
+  "cancel": "Cancel",
+  "language": "Language",
+  "languageSwitcher": {
+    "ariaLabel": "Select application language",
+    "switchTo": "Switch language to {language}"
+  }
+}

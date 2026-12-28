@@ -1,0 +1,10 @@
+{
+  "badge": "Multilingue attivo",
+  "title": "Gestisci farmaci, scorte e terapie in serenità",
+  "subtitle": "L'infrastruttura multilingue di Med Superhero è pronta per italiano e inglese.",
+  "description": "Le tue preferenze di lingua vengono salvate in un cookie sicuro senza modificare gli URL dell'app, con rilevamento automatico dalla lingua del browser al primo accesso.",
+  "statusTitle": "Configurazione attuale",
+  "statusDescription": "Lingua attiva salvata tramite cookie con fallback sull'header Accept-Language del browser.",
+  "nextStepTitle": "Prossimo passo",
+  "nextStepDescription": "Implementazione di login, registrazione e app shell autenticata su un branch dedicato."
+}
