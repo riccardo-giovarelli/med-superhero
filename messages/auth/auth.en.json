@@ -1,0 +1,42 @@
+{
+  "login": {
+    "title": "Sign in",
+    "description": "Access your medications, stock levels, and therapy schedules.",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "noAccount": "Don't have an account?",
+    "registerLink": "Create account"
+  },
+  "register": {
+    "title": "Create account",
+    "description": "Start tracking your medications, boxes, and therapies in one place.",
+    "submit": "Create account",
+    "submitting": "Creating account...",
+    "hasAccount": "Already have an account?",
+    "loginLink": "Sign in"
+  },
+  "fields": {
+    "name": "Full name",
+    "namePlaceholder": "Jane Doe",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "passwordHint": "Must be at least 8 characters.",
+    "confirmPassword": "Confirm password",
+    "confirmPasswordPlaceholder": "Re-enter your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "errors": {
+    "nameRequired": "Please enter at least 2 characters for your name.",
+    "emailInvalid": "Please enter a valid email address.",
+    "passwordTooShort": "Password must be at least 8 characters long.",
+    "passwordsMismatch": "Passwords do not match.",
+    "invalidCredentials": "Invalid email or password. Please try again.",
+    "emailAlreadyInUse": "An account with this email already exists.",
+    "tooManyRequests": "Too many attempts. Please wait a moment and try again.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "backToHome": "Back to home"
+}

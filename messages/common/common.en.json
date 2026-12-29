@@ -7,5 +7,22 @@
   "languageSwitcher": {
     "ariaLabel": "Select application language",
     "switchTo": "Switch language to {language}"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "medications": "Medications",
+    "therapies": "Therapies",
+    "settings": "Settings"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "goToDashboard": "Go to dashboard",
+    "signOut": "Sign out",
+    "signingOut": "Signing out..."
+  },
+  "comingSoon": {
+    "badge": "Coming soon",
+    "description": "This section is ready in the app shell and will be implemented in an upcoming step."
   }
 }

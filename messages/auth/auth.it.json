@@ -1,0 +1,42 @@
+{
+  "login": {
+    "title": "Accedi",
+    "description": "Accedi ai tuoi farmaci, alle scorte e ai piani terapeutici.",
+    "submit": "Accedi",
+    "submitting": "Accesso in corso...",
+    "noAccount": "Non hai ancora un account?",
+    "registerLink": "Registrati"
+  },
+  "register": {
+    "title": "Crea account",
+    "description": "Inizia a gestire farmaci, scatole e terapie in un unico posto.",
+    "submit": "Crea account",
+    "submitting": "Creazione account...",
+    "hasAccount": "Hai già un account?",
+    "loginLink": "Accedi"
+  },
+  "fields": {
+    "name": "Nome completo",
+    "namePlaceholder": "Mario Rossi",
+    "email": "Email",
+    "emailPlaceholder": "nome@esempio.com",
+    "password": "Password",
+    "passwordPlaceholder": "Inserisci la password",
+    "passwordHint": "Deve contenere almeno 8 caratteri.",
+    "confirmPassword": "Conferma password",
+    "confirmPasswordPlaceholder": "Ripeti la password",
+    "showPassword": "Mostra password",
+    "hidePassword": "Nascondi password"
+  },
+  "errors": {
+    "nameRequired": "Inserisci almeno 2 caratteri per il tuo nome.",
+    "emailInvalid": "Inserisci un indirizzo email valido.",
+    "passwordTooShort": "La password deve contenere almeno 8 caratteri.",
+    "passwordsMismatch": "Le password non coincidono.",
+    "invalidCredentials": "Email o password non validi. Riprova.",
+    "emailAlreadyInUse": "Esiste già un account registrato con questa email.",
+    "tooManyRequests": "Troppi tentativi. Attendi qualche istante e riprova.",
+    "generic": "Si è verificato un errore. Riprova."
+  },
+  "backToHome": "Torna alla home"
+}

@@ -1,10 +1,14 @@
 {
-  "badge": "Multilingue attivo",
+  "badge": "Assistente personale farmaci",
   "title": "Gestisci farmaci, scorte e terapie in serenità",
-  "subtitle": "L'infrastruttura multilingue di Med Superhero è pronta per italiano e inglese.",
-  "description": "Le tue preferenze di lingua vengono salvate in un cookie sicuro senza modificare gli URL dell'app, con rilevamento automatico dalla lingua del browser al primo accesso.",
-  "statusTitle": "Configurazione attuale",
-  "statusDescription": "Lingua attiva salvata tramite cookie con fallback sull'header Accept-Language del browser.",
-  "nextStepTitle": "Prossimo passo",
-  "nextStepDescription": "Implementazione di login, registrazione e app shell autenticata su un branch dedicato."
+  "subtitle": "Tieni in ordine ogni scatola, scadenza e dose giornaliera in un unico spazio semplice e mobile-first.",
+  "description": "Crea il tuo account privato per monitorare l'inventario dei farmaci, organizzare i piani terapeutici e ricevere avvisi puntuali di riordino.",
+  "features": {
+    "medicationsTitle": "Anagrafica farmaci e scatole",
+    "medicationsDescription": "Monitora principio attivo, dosaggio, unità residue per scatola e date di scadenza.",
+    "therapiesTitle": "Piani terapeutici",
+    "therapiesDescription": "Organizza terapie continuative o temporanee per fascia oraria e giorni della settimana.",
+    "alertsTitle": "Avvisi intelligenti di riordino",
+    "alertsDescription": "Ricevi notifiche Web Push prima che le scorte finiscano o le scatole scadano."
+  }
 }
