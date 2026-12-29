@@ -14,6 +14,14 @@ A personal, mobile-first Progressive Web App (PWA) for managing medications, sto
 - **Multilingual (`EN` / `IT`)** — Powered by `next-intl` with cookie persistence, `Accept-Language` fallback, and clean URLs (no locale prefixes).
 - **Mobile-First PWA** — Installable web app with web app manifest, automatic light/dark mode, and safe-area aware styling.
 
+## AI-Assisted Engineering Workflow
+
+> Built with a structured **AI-assisted (agentic) engineering** workflow — combining rapid iteration with coding agents and strict human-led architecture, review, and quality gates.
+
+- **Human-led architecture** — Product scope, data modeling, self-hosted auth, privacy trade-offs, and UX decisions are directed and reviewed by the author.
+- **Explicit agent governance** — Repository rules are codified in [`AGENTS.md`](./AGENTS.md) (English development language, `ComponentName/` folder layout, and modular i18n dictionaries with compile-time key parity).
+- **Verification & Git workflow** — Features ship on dedicated branches (`feat/*`, `docs/*`) through Pull Requests, gated by `pnpm typecheck`, `pnpm lint`, `pnpm build`, and automated Vercel deployments.
+
 ## Tech Stack
 
 ### Framework & UI

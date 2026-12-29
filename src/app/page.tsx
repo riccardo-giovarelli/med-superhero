@@ -1,23 +1,43 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { ArrowRight, CheckCircle2, Globe2, Pill } from "lucide-react";
+import {
+  ArrowRight,
+  BellRing,
+  CalendarClock,
+  Package,
+  Pill,
+  ShieldCheck,
+} from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { getServerSession } from "@/lib/session";
+import { cn } from "@/lib/utils";
 
 async function HomeContent() {
-  const tCommon = await getTranslations("Common");
-  const t = await getTranslations("Home");
+  let session = null;
+  try {
+    session = await getServerSession();
+  } catch {
+    session = null;
+  }
+
+  const [tCommon, t] = await Promise.all([
+    getTranslations("Common"),
+    getTranslations("Home"),
+  ]);
 
   return (
     <div className="flex flex-1 flex-col bg-background">
       <header className="sticky top-0 z-10 border-b border-border bg-card/85 pt-safe backdrop-blur-sm">
-        <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
             <span className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <Pill className="size-5" aria-hidden="true" />
@@ -26,16 +46,48 @@ async function HomeContent() {
               {tCommon("appName")}
             </span>
           </div>
-          <LanguageSwitcher />
+
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher className="hidden sm:inline-flex" />
+            {session ? (
+              <Link
+                href="/dashboard"
+                className={cn(buttonVariants({ size: "sm" }))}
+              >
+                {tCommon("auth.goToDashboard")}
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className={cn(
+                    buttonVariants({ variant: "ghost", size: "sm" })
+                  )}
+                >
+                  {tCommon("auth.signIn")}
+                </Link>
+                <Link
+                  href="/register"
+                  className={cn(buttonVariants({ size: "sm" }))}
+                >
+                  {tCommon("auth.createAccount")}
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-6 px-4 py-10 pb-safe sm:px-6">
-        <section className="flex flex-col gap-3">
-          <Badge variant="secondary" className="w-fit gap-1.5">
-            <Globe2 className="size-3.5" aria-hidden="true" />
-            {t("badge")}
-          </Badge>
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10 px-4 py-12 pb-safe sm:px-6">
+        <section className="flex max-w-2xl flex-col gap-4">
+          <div className="flex items-center justify-between gap-3">
+            <Badge variant="secondary" className="w-fit gap-1.5">
+              <ShieldCheck className="size-3.5" aria-hidden="true" />
+              {t("badge")}
+            </Badge>
+            <LanguageSwitcher className="sm:hidden" />
+          </div>
+
           <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             {t("title")}
           </h1>
@@ -45,26 +97,73 @@ async function HomeContent() {
           <p className="text-sm leading-relaxed text-muted-foreground">
             {t("description")}
           </p>
+
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            {session ? (
+              <Link
+                href="/dashboard"
+                className={cn(buttonVariants({ size: "lg" }), "h-10 px-5")}
+              >
+                {tCommon("auth.goToDashboard")}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/register"
+                  className={cn(buttonVariants({ size: "lg" }), "h-10 px-5")}
+                >
+                  {tCommon("auth.createAccount")}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/login"
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "lg" }),
+                    "h-10 px-5"
+                  )}
+                >
+                  {tCommon("auth.signIn")}
+                </Link>
+              </>
+            )}
+          </div>
         </section>
 
-        <section className="grid gap-4 sm:grid-cols-2">
+        <section className="grid gap-4 md:grid-cols-3">
           <Card>
             <CardHeader>
-              <div className="mb-1 flex size-8 items-center justify-center rounded-lg bg-success-subtle text-success-subtle-foreground">
-                <CheckCircle2 className="size-4" aria-hidden="true" />
+              <div className="mb-1 flex size-9 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
+                <Package className="size-4" aria-hidden="true" />
               </div>
-              <CardTitle>{t("statusTitle")}</CardTitle>
-              <CardDescription>{t("statusDescription")}</CardDescription>
+              <CardTitle>{t("features.medicationsTitle")}</CardTitle>
+              <CardDescription>
+                {t("features.medicationsDescription")}
+              </CardDescription>
             </CardHeader>
           </Card>
 
           <Card>
             <CardHeader>
-              <div className="mb-1 flex size-8 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
-                <ArrowRight className="size-4" aria-hidden="true" />
+              <div className="mb-1 flex size-9 items-center justify-center rounded-lg bg-success-subtle text-success-subtle-foreground">
+                <CalendarClock className="size-4" aria-hidden="true" />
               </div>
-              <CardTitle>{t("nextStepTitle")}</CardTitle>
-              <CardDescription>{t("nextStepDescription")}</CardDescription>
+              <CardTitle>{t("features.therapiesTitle")}</CardTitle>
+              <CardDescription>
+                {t("features.therapiesDescription")}
+              </CardDescription>
+            </CardHeader>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <div className="mb-1 flex size-9 items-center justify-center rounded-lg bg-warning-subtle text-warning-subtle-foreground">
+                <BellRing className="size-4" aria-hidden="true" />
+              </div>
+              <CardTitle>{t("features.alertsTitle")}</CardTitle>
+              <CardDescription>
+                {t("features.alertsDescription")}
+              </CardDescription>
             </CardHeader>
           </Card>
         </section>

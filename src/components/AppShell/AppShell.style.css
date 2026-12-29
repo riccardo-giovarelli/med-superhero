@@ -1,0 +1,13 @@
+.app-shell__content {
+  padding-bottom: max(5.5rem, calc(4.5rem + env(safe-area-inset-bottom)));
+}
+
+@media (min-width: 768px) {
+  .app-shell__content {
+    padding-bottom: 2.5rem;
+  }
+}
+
+.app-shell__bottom-nav {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}

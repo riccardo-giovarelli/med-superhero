@@ -7,5 +7,22 @@
   "languageSwitcher": {
     "ariaLabel": "Seleziona la lingua dell'applicazione",
     "switchTo": "Cambia lingua in {language}"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "medications": "Farmaci",
+    "therapies": "Terapie",
+    "settings": "Impostazioni"
+  },
+  "auth": {
+    "signIn": "Accedi",
+    "createAccount": "Registrati",
+    "goToDashboard": "Vai alla dashboard",
+    "signOut": "Esci",
+    "signingOut": "Uscita..."
+  },
+  "comingSoon": {
+    "badge": "In arrivo",
+    "description": "Questa sezione è già collegata alla navigazione e verrà implementata nei prossimi passaggi."
   }
 }

@@ -1,0 +1,28 @@
+{
+  "greeting": "Welcome back, {name}",
+  "subtitle": "Your personal overview for medications, stock levels, and upcoming alerts.",
+  "accountStatus": "Signed in",
+  "signedInAs": "Signed in as {email}",
+  "cards": {
+    "todayTitle": "Today's therapies",
+    "todayDescription": "Scheduled doses by time slot will appear here once you add your first therapy.",
+    "stockTitle": "Medication stock",
+    "stockDescription": "Track remaining units across your active boxes and plan refills in advance.",
+    "alertsTitle": "Reorder & expiry alerts",
+    "alertsDescription": "Receive timely Web Push notifications before a medication runs out or expires."
+  },
+  "sections": {
+    "medications": {
+      "title": "Medications",
+      "description": "Manage your medication catalog, dosages, units per box, and active inventory."
+    },
+    "therapies": {
+      "title": "Therapies",
+      "description": "Configure daily or weekly therapy plans organized by time slot."
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Customize reorder lead days, expiration warnings, timezone, and Web Push alerts."
+    }
+  }
+}

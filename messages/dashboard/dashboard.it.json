@@ -1,0 +1,28 @@
+{
+  "greeting": "Bentornato, {name}",
+  "subtitle": "La tua panoramica personale per farmaci, scorte e prossimi avvisi.",
+  "accountStatus": "Accesso effettuato",
+  "signedInAs": "Connesso come {email}",
+  "cards": {
+    "todayTitle": "Terapie di oggi",
+    "todayDescription": "Le dosi programmate per fascia oraria compariranno qui non appena aggiungerai la prima terapia.",
+    "stockTitle": "Scorte farmaci",
+    "stockDescription": "Monitora le unità residue nelle scatole attive e pianifica i riordini in anticipo.",
+    "alertsTitle": "Avvisi riordino e scadenze",
+    "alertsDescription": "Ricevi notifiche Web Push puntuali prima che un farmaco si esaurisca o scada."
+  },
+  "sections": {
+    "medications": {
+      "title": "Farmaci",
+      "description": "Gestisci l'anagrafica dei farmaci, i dosaggi, le unità per scatola e l'inventario attivo."
+    },
+    "therapies": {
+      "title": "Terapie",
+      "description": "Configura i piani terapeutici giornalieri o settimanali organizzati per fascia oraria."
+    },
+    "settings": {
+      "title": "Impostazioni",
+      "description": "Personalizza i giorni di anticipo per il riordino, gli avvisi di scadenza, il fuso orario e le notifiche Web Push."
+    }
+  }
+}
