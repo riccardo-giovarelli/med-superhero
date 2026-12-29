@@ -34,7 +34,7 @@ async function DashboardContent() {
           </span>
         </div>
         <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-          {t("greeting", { name: session.user.name })}
+          {t("greeting", { name: session.user.firstName || session.user.name })}
         </h1>
         <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
           {t("subtitle")}

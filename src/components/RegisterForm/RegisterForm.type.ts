@@ -6,11 +6,15 @@ export type RegisterErrorCode =
   | "generic";
 
 export type RegisterFieldErrorKey =
-  | "nameRequired"
+  | "firstNameRequired"
+  | "lastNameRequired"
   | "emailInvalid"
   | "passwordTooShort"
   | "passwordsMismatch";
 
 export type RegisterFieldErrors = Partial<
-  Record<"name" | "email" | "password" | "confirmPassword", RegisterFieldErrorKey>
+  Record<
+    "firstName" | "lastName" | "email" | "password" | "confirmPassword",
+    RegisterFieldErrorKey
+  >
 >;

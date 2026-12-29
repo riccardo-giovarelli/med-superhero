@@ -8,6 +8,8 @@ export interface NavItem {
 }
 
 export interface AppShellUser {
+  firstName: string;
+  lastName: string;
   name: string;
   email: string;
 }

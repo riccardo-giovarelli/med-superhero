@@ -12,6 +12,8 @@ async function AuthenticatedLayoutContent({
   return (
     <AppShell
       user={{
+        firstName: session.user.firstName,
+        lastName: session.user.lastName,
         name: session.user.name,
         email: session.user.email,
       }}

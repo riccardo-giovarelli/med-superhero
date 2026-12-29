@@ -1,4 +1,4 @@
-import type { NavItem } from "./AppShell.type";
+import type { AppShellUser, NavItem } from "./AppShell.type";
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { key: "dashboard", href: "/dashboard" },
@@ -11,8 +11,17 @@ export function isNavItemActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function getUserInitials(name: string): string {
-  const parts = name
+export function getUserInitials(
+  user: Pick<AppShellUser, "firstName" | "lastName" | "name">
+): string {
+  const first = user.firstName.trim();
+  const last = user.lastName.trim();
+
+  if (first && last) {
+    return `${first[0]}${last[0]}`.toUpperCase();
+  }
+
+  const parts = user.name
     .trim()
     .split(/\s+/)
     .filter(Boolean);

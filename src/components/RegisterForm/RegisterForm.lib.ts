@@ -6,7 +6,8 @@ import type {
 
 export const registerSchema = z
   .object({
-    name: z.string().trim().min(2, "nameRequired"),
+    firstName: z.string().trim().min(2, "firstNameRequired"),
+    lastName: z.string().trim().min(2, "lastNameRequired"),
     email: z.string().trim().email("emailInvalid"),
     password: z.string().min(8, "passwordTooShort"),
     confirmPassword: z.string(),
@@ -17,7 +18,8 @@ export const registerSchema = z
   });
 
 export function validateRegisterInput(values: {
-  name: string;
+  firstName: string;
+  lastName: string;
   email: string;
   password: string;
   confirmPassword: string;
@@ -32,8 +34,10 @@ export function validateRegisterInput(values: {
   const fieldErrors: RegisterFieldErrors = {};
   for (const issue of result.error.issues) {
     const field = issue.path[0];
-    if (field === "name" && !fieldErrors.name) {
-      fieldErrors.name = "nameRequired";
+    if (field === "firstName" && !fieldErrors.firstName) {
+      fieldErrors.firstName = "firstNameRequired";
+    } else if (field === "lastName" && !fieldErrors.lastName) {
+      fieldErrors.lastName = "lastNameRequired";
     } else if (field === "email" && !fieldErrors.email) {
       fieldErrors.email = "emailInvalid";
     } else if (field === "password" && !fieldErrors.password) {
@@ -44,6 +48,10 @@ export function validateRegisterInput(values: {
   }
 
   return { success: false, fieldErrors };
+}
+
+export function formatFullName(firstName: string, lastName: string): string {
+  return `${firstName.trim()} ${lastName.trim()}`;
 }
 
 export function mapRegisterErrorCode(code?: string): RegisterErrorCode {

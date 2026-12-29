@@ -16,8 +16,10 @@
     "loginLink": "Sign in"
   },
   "fields": {
-    "name": "Full name",
-    "namePlaceholder": "Jane Doe",
+    "firstName": "First name",
+    "firstNamePlaceholder": "Jane",
+    "lastName": "Last name",
+    "lastNamePlaceholder": "Doe",
     "email": "Email",
     "emailPlaceholder": "you@example.com",
     "password": "Password",
@@ -29,7 +31,8 @@
     "hidePassword": "Hide password"
   },
   "errors": {
-    "nameRequired": "Please enter at least 2 characters for your name.",
+    "firstNameRequired": "Please enter at least 2 characters for your first name.",
+    "lastNameRequired": "Please enter at least 2 characters for your last name.",
     "emailInvalid": "Please enter a valid email address.",
     "passwordTooShort": "Password must be at least 8 characters long.",
     "passwordsMismatch": "Passwords do not match.",

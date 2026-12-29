@@ -31,7 +31,9 @@ const NAV_ICONS: Record<NavItemKey, LucideIcon> = {
 export function AppShell({ user, children }: AppShellProps) {
   const pathname = usePathname();
   const tCommon = useTranslations("Common");
-  const initials = getUserInitials(user.name);
+  const initials = getUserInitials(user);
+  const displayName =
+    `${user.firstName} ${user.lastName}`.trim() || user.name;
 
   return (
     <div className="flex min-h-full flex-1 flex-col bg-background">
@@ -83,7 +85,7 @@ export function AppShell({ user, children }: AppShellProps) {
             <span
               className="flex size-8 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground"
               title={user.email}
-              aria-label={user.name}
+              aria-label={displayName}
             >
               {initials}
             </span>

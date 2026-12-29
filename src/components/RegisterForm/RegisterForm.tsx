@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import {
+  formatFullName,
   mapRegisterErrorCode,
   validateRegisterInput,
 } from "./RegisterForm.lib";
@@ -23,7 +24,8 @@ export function RegisterForm() {
   const t = useTranslations("Auth");
   const router = useRouter();
 
-  const [name, setName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -39,7 +41,8 @@ export function RegisterForm() {
 
     setFormError(null);
     const validation = validateRegisterInput({
-      name,
+      firstName,
+      lastName,
       email,
       password,
       confirmPassword,
@@ -55,7 +58,12 @@ export function RegisterForm() {
 
     try {
       const result = await authClient.signUp.email({
-        name: validation.data.name,
+        name: formatFullName(
+          validation.data.firstName,
+          validation.data.lastName
+        ),
+        firstName: validation.data.firstName,
+        lastName: validation.data.lastName,
         email: validation.data.email,
         password: validation.data.password,
       });
@@ -101,29 +109,62 @@ export function RegisterForm() {
           </div>
         ) : null}
 
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="register-name">{t("fields.name")}</Label>
-          <Input
-            id="register-name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            placeholder={t("fields.namePlaceholder")}
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            aria-invalid={Boolean(fieldErrors.name)}
-            aria-describedby={
-              fieldErrors.name ? "register-name-error" : undefined
-            }
-            disabled={isSubmitting}
-            className="h-10"
-            required
-          />
-          {fieldErrors.name ? (
-            <p id="register-name-error" className="text-xs text-destructive">
-              {t(`errors.${fieldErrors.name}`)}
-            </p>
-          ) : null}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="register-first-name">{t("fields.firstName")}</Label>
+            <Input
+              id="register-first-name"
+              name="firstName"
+              type="text"
+              autoComplete="given-name"
+              placeholder={t("fields.firstNamePlaceholder")}
+              value={firstName}
+              onChange={(event) => setFirstName(event.target.value)}
+              aria-invalid={Boolean(fieldErrors.firstName)}
+              aria-describedby={
+                fieldErrors.firstName ? "register-first-name-error" : undefined
+              }
+              disabled={isSubmitting}
+              className="h-10"
+              required
+            />
+            {fieldErrors.firstName ? (
+              <p
+                id="register-first-name-error"
+                className="text-xs text-destructive"
+              >
+                {t(`errors.${fieldErrors.firstName}`)}
+              </p>
+            ) : null}
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="register-last-name">{t("fields.lastName")}</Label>
+            <Input
+              id="register-last-name"
+              name="lastName"
+              type="text"
+              autoComplete="family-name"
+              placeholder={t("fields.lastNamePlaceholder")}
+              value={lastName}
+              onChange={(event) => setLastName(event.target.value)}
+              aria-invalid={Boolean(fieldErrors.lastName)}
+              aria-describedby={
+                fieldErrors.lastName ? "register-last-name-error" : undefined
+              }
+              disabled={isSubmitting}
+              className="h-10"
+              required
+            />
+            {fieldErrors.lastName ? (
+              <p
+                id="register-last-name-error"
+                className="text-xs text-destructive"
+              >
+                {t(`errors.${fieldErrors.lastName}`)}
+              </p>
+            ) : null}
+          </div>
         </div>
 
         <div className="flex flex-col gap-1.5">

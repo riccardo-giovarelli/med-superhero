@@ -16,8 +16,10 @@
     "loginLink": "Accedi"
   },
   "fields": {
-    "name": "Nome completo",
-    "namePlaceholder": "Mario Rossi",
+    "firstName": "Nome",
+    "firstNamePlaceholder": "Mario",
+    "lastName": "Cognome",
+    "lastNamePlaceholder": "Rossi",
     "email": "Email",
     "emailPlaceholder": "nome@esempio.com",
     "password": "Password",
@@ -29,7 +31,8 @@
     "hidePassword": "Nascondi password"
   },
   "errors": {
-    "nameRequired": "Inserisci almeno 2 caratteri per il tuo nome.",
+    "firstNameRequired": "Inserisci almeno 2 caratteri per il nome.",
+    "lastNameRequired": "Inserisci almeno 2 caratteri per il cognome.",
     "emailInvalid": "Inserisci un indirizzo email valido.",
     "passwordTooShort": "La password deve contenere almeno 8 caratteri.",
     "passwordsMismatch": "Le password non coincidono.",
