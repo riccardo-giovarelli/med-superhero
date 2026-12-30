@@ -10,6 +10,7 @@
   "register": {
     "title": "Create account",
     "description": "Start tracking your medications, boxes, and therapies in one place.",
+    "demoNotice": "Public demo environment — please use fictional test data instead of real health information.",
     "submit": "Create account",
     "submitting": "Creating account...",
     "hasAccount": "Already have an account?",
@@ -28,7 +29,8 @@
     "confirmPassword": "Confirm password",
     "confirmPasswordPlaceholder": "Re-enter your password",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "consentLabel": "I understand this is a demo app (not a medical device) and I accept the <terms>Terms of Use</terms> and <privacy>Privacy Notice</privacy>."
   },
   "errors": {
     "firstNameRequired": "Please enter at least 2 characters for your first name.",
@@ -36,6 +38,7 @@
     "emailInvalid": "Please enter a valid email address.",
     "passwordTooShort": "Password must be at least 8 characters long.",
     "passwordsMismatch": "Passwords do not match.",
+    "consentRequired": "Please accept the Terms of Use and Privacy Notice to continue.",
     "invalidCredentials": "Invalid email or password. Please try again.",
     "emailAlreadyInUse": "An account with this email already exists.",
     "tooManyRequests": "Too many attempts. Please wait a moment and try again.",

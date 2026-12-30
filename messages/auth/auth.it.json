@@ -10,6 +10,7 @@
   "register": {
     "title": "Crea account",
     "description": "Inizia a gestire farmaci, scatole e terapie in un unico posto.",
+    "demoNotice": "Ambiente demo pubblico — utilizza dati fittizi di prova al posto di reali informazioni sanitarie.",
     "submit": "Crea account",
     "submitting": "Creazione account...",
     "hasAccount": "Hai già un account?",
@@ -28,7 +29,8 @@
     "confirmPassword": "Conferma password",
     "confirmPasswordPlaceholder": "Ripeti la password",
     "showPassword": "Mostra password",
-    "hidePassword": "Nascondi password"
+    "hidePassword": "Nascondi password",
+    "consentLabel": "Comprendo che questa è un'app demo (non un dispositivo medico) e accetto i <terms>Termini d'Uso</terms> e l'<privacy>Informativa Privacy</privacy>."
   },
   "errors": {
     "firstNameRequired": "Inserisci almeno 2 caratteri per il nome.",
@@ -36,6 +38,7 @@
     "emailInvalid": "Inserisci un indirizzo email valido.",
     "passwordTooShort": "La password deve contenere almeno 8 caratteri.",
     "passwordsMismatch": "Le password non coincidono.",
+    "consentRequired": "Accetta i Termini d'Uso e l'Informativa Privacy per continuare.",
     "invalidCredentials": "Email o password non validi. Riprova.",
     "emailAlreadyInUse": "Esiste già un account registrato con questa email.",
     "tooManyRequests": "Troppi tentativi. Attendi qualche istante e riprova.",

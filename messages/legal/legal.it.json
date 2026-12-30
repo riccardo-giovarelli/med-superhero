@@ -1,0 +1,73 @@
+{
+  "lastUpdated": "Ultimo aggiornamento: 30 dicembre 2026",
+  "policyVersion": "Versione {version}",
+  "demoBanner": {
+    "title": "Demo pubblica di portfolio — non inserire dati sanitari reali",
+    "description": "Med Superhero è attualmente in sviluppo attivo a scopo dimostrativo e di valutazione. Utilizza dati fittizi di prova al posto di reali informazioni mediche o prescrizioni."
+  },
+  "footer": {
+    "shortDisclaimer": "App demo · Non è un dispositivo medico · Usa solo dati fittizi di prova.",
+    "privacyLink": "Informativa Privacy",
+    "termsLink": "Termini d'Uso"
+  },
+  "navigation": {
+    "backToHome": "Torna alla home",
+    "createAccount": "Crea account"
+  },
+  "privacy": {
+    "title": "Informativa Privacy",
+    "subtitle": "Come Med Superhero gestisce i dati dell'account e dell'applicazione durante questa demo di sviluppo.",
+    "sections": {
+      "overview": {
+        "title": "1. Finalità e ambito",
+        "body": "Med Superhero è un progetto software personale e una demo di portfolio attualmente in sviluppo attivo. Questa informativa spiega in modo trasparente quali dati vengono memorizzati e come sono gestiti. L'app non è destinata ad archiviare cartelle cliniche o dati sanitari personali reali."
+      },
+      "dataCollected": {
+        "title": "2. Dati memorizzati",
+        "body": "Quando registri un account salviamo nome, cognome, indirizzo email, password cifrata in modo sicuro (scrypt), metadati di sessione, data/ora di accettazione delle presenti condizioni e versione dell'informativa accettata. Eventuali farmaci, scatole, terapie o preferenze di notifica inseriti sono collegati esclusivamente al tuo account."
+      },
+      "storage": {
+        "title": "3. Hosting e sicurezza",
+        "body": "La demo pubblica è ospitata su Vercel con database PostgreSQL gestito su Neon. Tutto il traffico è cifrato via HTTPS, ogni query al database è isolata per utente autenticato, le password non vengono mai salvate in chiaro e gli endpoint di autenticazione applicano rate limiting persistente su database e security headers HTTP."
+      },
+      "cookies": {
+        "title": "4. Solo cookie essenziali",
+        "body": "Utilizziamo esclusivamente cookie strettamente necessari: un cookie di sessione HttpOnly gestito da Better Auth per mantenere l'accesso attivo e un cookie di preferenza (MED_SUPERHERO_LOCALE) per ricordare la lingua scelta (inglese o italiano). Non vengono usati cookie pubblicitari o di tracciamento di terze parti."
+      },
+      "rights": {
+        "title": "5. Controllo ed eliminazione dei dati",
+        "body": "Gli strumenti per l'eliminazione dell'account e l'esportazione dei dati in Impostazioni sono previsti in un prossimo rilascio. Nel frattempo, se hai creato un account di prova e desideri eliminarlo definitivamente, contatta l'autore del repository tramite GitHub (riccardo-giovarelli)."
+      },
+      "disclaimer": {
+        "title": "6. Avviso di conformità",
+        "body": "Pur essendo progettata con criteri di privacy-by-design, questa demo non è certificata per il trattamento in produzione di dati particolari relativi alla salute ai sensi dell'Art. 9 GDPR o di normative sanitarie come HIPAA. Inserisci esclusivamente dati fittizi."
+      }
+    }
+  },
+  "terms": {
+    "title": "Termini d'Uso e Disclaimer Medico",
+    "subtitle": "Leggi attentamente queste condizioni prima di registrare un account sulla demo di Med Superhero.",
+    "sections": {
+      "demoNotice": {
+        "title": "1. Ambiente demo in sviluppo",
+        "body": "Med Superhero viene fornito \"così com'è\" esclusivamente a scopo dimostrativo e di valutazione. Disponibilità continua, uptime e conservazione a lungo termine dei dati non sono garantiti. I dati possono essere reimpostati o modificati durante lo sviluppo."
+      },
+      "medicalDisclaimer": {
+        "title": "2. Disclaimer medico",
+        "body": "Med Superhero NON è un dispositivo medico e NON fornisce pareri medici, diagnosi, trattamenti o indicazioni posologiche. Segui sempre le prescrizioni del tuo medico o farmacista e controlla direttamente confezioni e date di scadenza dei farmaci."
+      },
+      "notifications": {
+        "title": "3. Avvisi e notifiche (best effort)",
+        "body": "Il calcolo delle scorte, gli avvisi di scadenza e le notifiche Web Push vengono erogati esclusivamente in modalità best-effort. Limitazioni del browser, problemi di rete, impostazioni del dispositivo o interruzioni del servizio possono ritardare o impedire la consegna degli avvisi. Non affidarti esclusivamente a questa app per riordini o terapie critiche."
+      },
+      "userResponsibility": {
+        "title": "4. Uso corretto",
+        "body": "Creando un account accetti di utilizzare dati fittizi finché l'app è in modalità demo pubblica, di custodire le tue credenziali di accesso e di non tentare abusi, interruzioni del servizio o aggiramento delle protezioni e del rate limiting."
+      },
+      "intellectualProperty": {
+        "title": "5. Proprietà intellettuale e licenza",
+        "body": "Copyright © 2026 Riccardo Giovarelli. Tutti i diritti riservati. Il codice sorgente è visibile pubblicamente solo a scopo di valutazione; copia, ridistribuzione o uso commerciale richiedono autorizzazione scritta preventiva dell'autore."
+      }
+    }
+  }
+}

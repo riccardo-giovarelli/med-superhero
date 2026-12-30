@@ -1,8 +1,9 @@
-import { betterAuth } from "better-auth";
+import { APIError, betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
+import { CURRENT_POLICY_VERSION } from "@/lib/legal";
 
 /** Allowed origins across production, preview branches, and per-deployment Vercel URLs. */
 const trustedOrigins = Array.from(
@@ -45,6 +46,39 @@ export const auth = betterAuth({
         type: "string",
         required: true,
         input: true,
+      },
+      privacyPolicyVersion: {
+        type: "string",
+        required: true,
+        input: true,
+      },
+      termsAcceptedAt: {
+        type: "date",
+        required: false,
+        input: false,
+      },
+    },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        /** Enforces explicit acceptance of the current policy version and stamps `termsAcceptedAt` server-side. */
+        before: async (userData) => {
+          if (userData.privacyPolicyVersion !== CURRENT_POLICY_VERSION) {
+            throw new APIError("BAD_REQUEST", {
+              code: "CONSENT_REQUIRED",
+              message:
+                "You must accept the current Terms of Use, Medical Disclaimer, and Privacy Notice.",
+            });
+          }
+
+          return {
+            data: {
+              ...userData,
+              termsAcceptedAt: new Date(),
+            },
+          };
+        },
       },
     },
   },

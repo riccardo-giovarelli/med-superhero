@@ -25,6 +25,10 @@ export const user = pgTable("user", {
   email: text("email").notNull().unique(),
   emailVerified: boolean("email_verified").notNull().default(false),
   image: text("image"),
+  /** Timestamp when the user accepted the Terms of Use, Medical Disclaimer, and Privacy Notice */
+  termsAcceptedAt: timestamp("terms_accepted_at"),
+  /** Version identifier of the Privacy Notice and Terms accepted at registration */
+  privacyPolicyVersion: text("privacy_policy_version"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });

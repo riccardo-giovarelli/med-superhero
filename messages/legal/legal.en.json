@@ -1,0 +1,73 @@
+{
+  "lastUpdated": "Last updated: December 30, 2026",
+  "policyVersion": "Version {version}",
+  "demoBanner": {
+    "title": "Public portfolio demo — do not enter real health data",
+    "description": "Med Superhero is currently under active development for demonstration and evaluation purposes. Please use fictional test data instead of real medical or prescription information."
+  },
+  "footer": {
+    "shortDisclaimer": "Demo app · Not a medical device · Use fictional test data only.",
+    "privacyLink": "Privacy Notice",
+    "termsLink": "Terms of Use"
+  },
+  "navigation": {
+    "backToHome": "Back to home",
+    "createAccount": "Create account"
+  },
+  "privacy": {
+    "title": "Privacy Notice",
+    "subtitle": "How Med Superhero handles account and application data during this development demo.",
+    "sections": {
+      "overview": {
+        "title": "1. Purpose and Scope",
+        "body": "Med Superhero is a personal software project and portfolio demonstration currently in active development. This notice explains transparently what data the application stores and how it is handled. It is not intended for storing real clinical records or sensitive personal health data."
+      },
+      "dataCollected": {
+        "title": "2. Data Stored",
+        "body": "When you register an account, we store your first name, last name, email address, securely hashed password (scrypt), session metadata, the timestamp when you accepted these terms, and the accepted policy version. Any medications, boxes, therapy schedules, or notification preferences you enter are linked exclusively to your account."
+      },
+      "storage": {
+        "title": "3. Hosting and Security",
+        "body": "The public demo is hosted on Vercel with a managed PostgreSQL database on Neon. All traffic is encrypted over HTTPS, database access is scoped per authenticated user, passwords are never stored in plain text, and authentication endpoints enforce database-backed rate limiting alongside baseline HTTP security headers."
+      },
+      "cookies": {
+        "title": "4. Essential Cookies Only",
+        "body": "We use strictly necessary cookies only: an HttpOnly session cookie managed by Better Auth to keep you signed in, and a preference cookie (MED_SUPERHERO_LOCALE) to remember your selected language (English or Italian). No third-party advertising or analytics tracking cookies are used."
+      },
+      "rights": {
+        "title": "5. Data Control and Deletion",
+        "body": "Account deletion and data export tools inside Settings are planned for an upcoming release. In the meantime, if you created a test account and want it permanently removed, please contact the repository author via GitHub (riccardo-giovarelli)."
+      },
+      "disclaimer": {
+        "title": "6. Not Legal Advice or Production Compliance",
+        "body": "While built with privacy-by-design practices, this demo is not certified for production processing of special-category health data under GDPR Art. 9 or healthcare regulations such as HIPAA. Please use fictional data only."
+      }
+    }
+  },
+  "terms": {
+    "title": "Terms of Use & Medical Disclaimer",
+    "subtitle": "Please read these terms carefully before registering an account on the Med Superhero demo.",
+    "sections": {
+      "demoNotice": {
+        "title": "1. Development Demo Environment",
+        "body": "Med Superhero is provided \"as is\" for demonstration and evaluation purposes only. Availability, uptime, and long-term data retention are not guaranteed. Data may be reset or modified during development."
+      },
+      "medicalDisclaimer": {
+        "title": "2. Medical Disclaimer",
+        "body": "Med Superhero is NOT a medical device and does NOT provide medical advice, diagnosis, treatment, or dosage recommendations. Always follow the instructions of your physician or pharmacist and verify medication packaging and expiration dates directly."
+      },
+      "notifications": {
+        "title": "3. Alerts and Notifications (Best Effort)",
+        "body": "Stock calculations, expiration warnings, and Web Push notifications are provided strictly on a best-effort basis. Browser restrictions, network issues, device settings, or service downtime may delay or prevent alerts from being delivered. Never rely solely on this app for critical medication refills or schedules."
+      },
+      "userResponsibility": {
+        "title": "4. Acceptable Use",
+        "body": "By creating an account you agree to use fictional data while the app is in public demo mode, keep your login credentials secure, and avoid attempting to abuse, disrupt, or bypass security controls and rate limits."
+      },
+      "intellectualProperty": {
+        "title": "5. Ownership and License",
+        "body": "Copyright © 2026 Riccardo Giovarelli. All rights reserved. The source code is publicly viewable for evaluation only; copying, redistributing, or commercial use requires prior written permission from the author."
+      }
+    }
+  }
+}
