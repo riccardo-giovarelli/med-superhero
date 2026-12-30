@@ -39,7 +39,14 @@ export function resolveSafeCallbackUrl(url?: string): string {
   return trimmed;
 }
 
-export function mapLoginErrorCode(code?: string): LoginErrorCode {
+export function mapLoginErrorCode(
+  code?: string,
+  status?: number
+): LoginErrorCode {
+  if (status === 429) {
+    return "tooManyRequests";
+  }
+
   switch (code) {
     case "INVALID_EMAIL_OR_PASSWORD":
     case "USER_NOT_FOUND":

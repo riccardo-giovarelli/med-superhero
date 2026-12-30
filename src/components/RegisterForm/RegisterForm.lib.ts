@@ -54,7 +54,14 @@ export function formatFullName(firstName: string, lastName: string): string {
   return `${firstName.trim()} ${lastName.trim()}`;
 }
 
-export function mapRegisterErrorCode(code?: string): RegisterErrorCode {
+export function mapRegisterErrorCode(
+  code?: string,
+  status?: number
+): RegisterErrorCode {
+  if (status === 429) {
+    return "tooManyRequests";
+  }
+
   switch (code) {
     case "USER_ALREADY_EXISTS":
     case "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL":
