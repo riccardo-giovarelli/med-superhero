@@ -20,6 +20,7 @@ import type {
   RegisterFieldErrors,
 } from "./RegisterForm.type";
 
+/** Client-side registration form capturing separate first/last names, email, and confirmed password. */
 export function RegisterForm() {
   const t = useTranslations("Auth");
   const router = useRouter();
@@ -35,6 +36,7 @@ export function RegisterForm() {
   const [fieldErrors, setFieldErrors] = useState<RegisterFieldErrors>({});
   const [formError, setFormError] = useState<RegisterErrorCode | null>(null);
 
+  /** Validates registration inputs, calls `authClient.signUp.email`, and redirects to `/dashboard`. */
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isSubmitting) return;
@@ -113,7 +115,10 @@ export function RegisterForm() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="register-first-name">{t("fields.firstName")}</Label>
+            <Label htmlFor="register-first-name" className="gap-1">
+              {t("fields.firstName")}
+              <span className="text-destructive" aria-hidden="true">*</span>
+            </Label>
             <Input
               id="register-first-name"
               name="firstName"
@@ -141,7 +146,10 @@ export function RegisterForm() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="register-last-name">{t("fields.lastName")}</Label>
+            <Label htmlFor="register-last-name" className="gap-1">
+              {t("fields.lastName")}
+              <span className="text-destructive" aria-hidden="true">*</span>
+            </Label>
             <Input
               id="register-last-name"
               name="lastName"
@@ -170,7 +178,10 @@ export function RegisterForm() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="register-email">{t("fields.email")}</Label>
+          <Label htmlFor="register-email" className="gap-1">
+            {t("fields.email")}
+            <span className="text-destructive" aria-hidden="true">*</span>
+          </Label>
           <Input
             id="register-email"
             name="email"
@@ -195,7 +206,10 @@ export function RegisterForm() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="register-password">{t("fields.password")}</Label>
+          <Label htmlFor="register-password" className="gap-1">
+            {t("fields.password")}
+            <span className="text-destructive" aria-hidden="true">*</span>
+          </Label>
           <div className="relative">
             <Input
               id="register-password"
@@ -247,8 +261,9 @@ export function RegisterForm() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="register-confirm-password">
+          <Label htmlFor="register-confirm-password" className="gap-1">
             {t("fields.confirmPassword")}
+            <span className="text-destructive" aria-hidden="true">*</span>
           </Label>
           <div className="relative">
             <Input

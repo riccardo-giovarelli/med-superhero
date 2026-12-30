@@ -28,6 +28,7 @@ const NAV_ICONS: Record<NavItemKey, LucideIcon> = {
   settings: Settings,
 };
 
+/** Authenticated layout shell with desktop top navigation, mobile bottom bar, user badge, and logout control. */
 export function AppShell({ user, children }: AppShellProps) {
   const pathname = usePathname();
   const tCommon = useTranslations("Common");

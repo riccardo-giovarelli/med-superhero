@@ -12,12 +12,14 @@ import { LOCALE_OPTIONS } from "./LanguageSwitcher.lib";
 import type { LanguageSwitcherProps } from "./LanguageSwitcher.type";
 import "./LanguageSwitcher.style.css";
 
+/** Interactive `EN` / `IT` language selector backed by the `setUserLocale` Server Action. */
 export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   const currentLocale = useLocale();
   const t = useTranslations("Common.languageSwitcher");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
+  /** Persists the chosen locale cookie and refreshes the current route tree. */
   function handleSelect(nextLocale: AppLocale) {
     if (nextLocale === currentLocale || isPending) {
       return;

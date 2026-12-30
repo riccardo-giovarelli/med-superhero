@@ -6,6 +6,7 @@ const globalForDb = globalThis as unknown as {
   pgPool: Pool | undefined;
 };
 
+/** Creates a PostgreSQL connection pool from `DATABASE_URL`, failing fast if missing. */
 function createPool() {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
@@ -17,11 +18,13 @@ function createPool() {
   });
 }
 
+/** Shared PostgreSQL connection pool (cached on `globalThis` during dev HMR to avoid exhausting connections). */
 export const pool = globalForDb.pgPool ?? createPool();
 
 if (process.env.NODE_ENV !== "production") {
   globalForDb.pgPool = pool;
 }
 
+/** Typed Drizzle ORM client bound to the project schema. */
 export const db = drizzle(pool, { schema });
 export type Database = typeof db;

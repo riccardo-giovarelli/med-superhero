@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/card";
 import type { ComingSoonCardProps } from "./ComingSoonCard.type";
 
+/** Placeholder card rendered for authenticated sections not yet implemented. */
 export function ComingSoonCard({ title, description }: ComingSoonCardProps) {
   const t = useTranslations("Common.comingSoon");
 

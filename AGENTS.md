@@ -22,6 +22,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - English is the sole development language for the repository.
 - All source code, identifiers, file and folder names, app routes (e.g., `/login`, `/medications`, `/therapies`, `/settings`), comments, error messages, default metadata, and documentation must be written in English.
+- Document **every** custom function, component, DAL method, serializer, route handler, and security/business-logic invariant with a concise English **JSDoc** comment (`/** ... */`), excluding CLI-generated primitives under `src/components/ui/`.
 - `messages/en.ts` is the canonical source for `next-intl` TypeScript types (`src/global.d.ts`).
 
 ### Component Folder Structure
@@ -46,3 +47,9 @@ src/components/ComponentName/
 - Translation dictionaries are split by domain area under `messages/<area>/<area>.<locale>.json` (e.g., `common/common.en.json`, `auth/auth.it.json`, `medications/`, `therapies/`, `settings/`).
 - Each locale has a TypeScript aggregator (`messages/en.ts`, `messages/it.ts`) that imports all area JSON files for that locale and exports the combined object. Secondary locale aggregators use `satisfies typeof enMessages` so TypeScript enforces full key parity at compile time.
 - Locale resolution uses a cookie (`MED_SUPERHERO_LOCALE`) with `Accept-Language` header fallback (so Italian browsers still receive Italian on first visit) and **no** locale prefix in URLs.
+
+### Domain APIs (JSON:API v1.1)
+
+- Domain REST endpoints live under `/api/v1/*` and follow the [JSON:API v1.1](https://jsonapi.org/) specification (`Content-Type: application/vnd.api+json`, `data`, `attributes`, `relationships`, `included`, and `errors` with `source.pointer`).
+- Reuse shared helpers from `src/lib/jsonapi/` (`types.ts`, `response.ts`, `client.ts`) and keep Better Auth endpoints under `/api/auth/*` untouched.
+- Server Components and Route Handlers share the same user-scoped Data Access Layer (`src/lib/<domain>/dal.ts`). Every query and mutation must filter by `session.user.id`.

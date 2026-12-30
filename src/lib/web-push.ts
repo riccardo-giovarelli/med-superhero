@@ -2,6 +2,7 @@ import webpush from "web-push";
 
 let vapidConfigured = false;
 
+/** Lazily configures Web Push VAPID credentials once per server process. */
 function ensureVapidConfigured() {
   if (vapidConfigured) return true;
 
@@ -25,6 +26,7 @@ export interface PushPayload {
   tag?: string;
 }
 
+/** Sends an encrypted Web Push notification payload to a stored browser subscription. */
 export async function sendPushNotification(
   subscription: { endpoint: string; p256dh: string; auth: string },
   payload: PushPayload

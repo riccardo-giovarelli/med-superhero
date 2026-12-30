@@ -12,6 +12,7 @@ interface LoginPageProps {
   searchParams: Promise<{ callbackUrl?: string | string[] }>;
 }
 
+/** Redirects authenticated users to `/dashboard`, otherwise renders the login form with `callbackUrl`. */
 async function LoginContent({ searchParams }: LoginPageProps) {
   let session = null;
   try {
@@ -31,6 +32,7 @@ async function LoginContent({ searchParams }: LoginPageProps) {
   return <LoginForm callbackUrl={callbackUrl} />;
 }
 
+/** Sign-in route (`/login`) wrapped in Suspense for dynamic session and query param reads. */
 export default function LoginPage(props: LoginPageProps) {
   return (
     <Suspense fallback={null}>

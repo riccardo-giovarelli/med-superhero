@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: "Dashboard",
 };
 
+/** Loads the authenticated user's session and localized summary cards for the dashboard. */
 async function DashboardContent() {
   const [session, t] = await Promise.all([
     requireServerSession(),
@@ -76,6 +77,7 @@ async function DashboardContent() {
   );
 }
 
+/** Authenticated dashboard route (`/dashboard`) wrapped in Suspense. */
 export default function DashboardPage() {
   return (
     <Suspense fallback={null}>

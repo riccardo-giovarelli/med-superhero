@@ -6,6 +6,7 @@ import {
   resolveLocaleFromAcceptLanguage,
 } from "./config";
 
+/** Resolves the active locale from the preference cookie, falling back to `Accept-Language`. */
 export async function getUserLocale(): Promise<AppLocale> {
   const cookieStore = await cookies();
   const cookieLocale = cookieStore.get(LOCALE_COOKIE_NAME)?.value;
