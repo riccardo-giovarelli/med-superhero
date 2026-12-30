@@ -1,24 +1,18 @@
 <div align="center">
-
-<img src="./public/icons/icon.svg" alt="Med Superhero logo" width="72" height="72" />
-
+<p><img src="./public/icons/icon.svg" alt="Med Superhero logo" width="72" height="72" /></p>
 <h1>Med Superhero</h1>
-
 <p>Personal, mobile-first PWA for managing medications, stock boxes, therapy schedules, and reorder alerts.</p>
-
 <p>
   <a href="https://med-superhero.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-med--superhero.vercel.app-0F766E?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" /></a>
   <img src="https://img.shields.io/badge/Status-In_Development-F59E0B?style=for-the-badge" alt="Status: In Development" />
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-All_Rights_Reserved-18181B?style=for-the-badge" alt="License: All Rights Reserved" /></a>
 </p>
-
 <p>
   <a href="#overview">Overview</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#tech-stack">Tech Stack</a> ·
   <a href="#getting-started">Getting Started</a>
 </p>
-
 </div>
 
 ---
@@ -46,13 +40,11 @@
 
 ```mermaid
 flowchart LR
-    Client["Browser / Mobile PWA"] --> Next["Next.js 16 (App Router · Proxy · next-intl)"]
-    Next --> Auth["Better Auth (Sessions · DB Rate Limit)"]
-    Next --> ORM["Drizzle ORM"]
-    Auth --> DB[("PostgreSQL (Neon / Docker)")]
-    ORM --> DB
-    Cron["Vercel Cron (/api/cron/check-stock)"] --> Push["Web Push + Service Worker"]
-    Push --> Client
+    UI["Web App & PWA (React · Tailwind)"] <-->|"Login & Sessions"| Auth["Auth & Security (Better Auth · Rate Limit)"]
+    UI <-->|"App features"| Server["Next.js Server (i18n · Validation · Alerts)"]
+    Auth <--> DB[("PostgreSQL (Drizzle ORM)")]
+    Server <--> DB
+    Server -.->|"Web Push"| UI
 ```
 
 ## Tech Stack
