@@ -69,7 +69,9 @@ export function RegisterForm() {
       });
 
       if (result.error) {
-        setFormError(mapRegisterErrorCode(result.error.code));
+        setFormError(
+          mapRegisterErrorCode(result.error.code, result.error.status)
+        );
         return;
       }
 

@@ -54,7 +54,7 @@ export function LoginForm({ callbackUrl }: LoginFormProps) {
       });
 
       if (result.error) {
-        setFormError(mapLoginErrorCode(result.error.code));
+        setFormError(mapLoginErrorCode(result.error.code, result.error.status));
         return;
       }
 
