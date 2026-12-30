@@ -21,6 +21,7 @@ import {
 import { getServerSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
+/** Server-rendered content for the public landing page, adapting CTAs to the current session state. */
 async function HomeContent() {
   let session = null;
   try {
@@ -172,6 +173,7 @@ async function HomeContent() {
   );
 }
 
+/** Public landing page route with a local Suspense boundary for Cache Components streaming. */
 export default function Home() {
   return (
     <Suspense fallback={null}>

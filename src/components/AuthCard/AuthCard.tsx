@@ -9,6 +9,7 @@ import {
 import type { AuthCardProps } from "./AuthCard.type";
 import "./AuthCard.style.css";
 
+/** Centered card container shared by the login and registration forms. */
 export function AuthCard({
   title,
   description,

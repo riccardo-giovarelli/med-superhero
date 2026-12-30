@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { ArrowLeft, Pill } from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
 
+/** Localized header and centered container shared by `/login` and `/register`. */
 async function AuthLayoutContent({ children }: { children: ReactNode }) {
   const tCommon = await getTranslations("Common");
   const tAuth = await getTranslations("Auth");
@@ -38,6 +39,7 @@ async function AuthLayoutContent({ children }: { children: ReactNode }) {
   );
 }
 
+/** Route-group layout for authentication screens wrapped in Suspense. */
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <Suspense fallback={null}>

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+/** Generates the Progressive Web App (PWA) web app manifest metadata. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Med Superhero",

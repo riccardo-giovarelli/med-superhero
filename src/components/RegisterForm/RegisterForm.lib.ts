@@ -17,6 +17,7 @@ export const registerSchema = z
     path: ["confirmPassword"],
   });
 
+/** Validates registration form fields with Zod and returns field-level translation error keys. */
 export function validateRegisterInput(values: {
   firstName: string;
   lastName: string;
@@ -50,10 +51,12 @@ export function validateRegisterInput(values: {
   return { success: false, fieldErrors };
 }
 
+/** Concatenates trimmed first and last names for Better Auth's base `name` field. */
 export function formatFullName(firstName: string, lastName: string): string {
   return `${firstName.trim()} ${lastName.trim()}`;
 }
 
+/** Maps Better Auth sign-up error codes and HTTP `429` responses to localized error keys. */
 export function mapRegisterErrorCode(
   code?: string,
   status?: number

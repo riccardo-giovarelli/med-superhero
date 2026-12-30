@@ -6,12 +6,14 @@ export const DEFAULT_LOCALE: AppLocale = "en";
 
 export const LOCALE_COOKIE_NAME = "MED_SUPERHERO_LOCALE";
 
+/** Type guard checking whether a string is one of the supported application locales. */
 export function isValidLocale(
   value: string | null | undefined
 ): value is AppLocale {
   return value != null && (LOCALES as readonly string[]).includes(value);
 }
 
+/** Resolves the best matching supported locale from an HTTP `Accept-Language` header, falling back to `DEFAULT_LOCALE`. */
 export function resolveLocaleFromAcceptLanguage(
   acceptLanguage: string | null
 ): AppLocale {

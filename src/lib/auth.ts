@@ -4,6 +4,7 @@ import { nextCookies } from "better-auth/next-js";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 
+/** Allowed origins across production, preview branches, and per-deployment Vercel URLs. */
 const trustedOrigins = Array.from(
   new Set(
     [
@@ -19,6 +20,10 @@ const trustedOrigins = Array.from(
   )
 );
 
+/**
+ * Server-side Better Auth instance backed by PostgreSQL (Drizzle adapter).
+ * Enables signed cookie caching, database-backed rate limiting, and separate `firstName` / `lastName` fields.
+ */
 export const auth = betterAuth({
   trustedOrigins,
   database: drizzleAdapter(db, {

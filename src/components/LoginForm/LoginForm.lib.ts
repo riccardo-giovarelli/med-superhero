@@ -6,6 +6,7 @@ export const loginSchema = z.object({
   password: z.string().min(8, "passwordTooShort"),
 });
 
+/** Validates login form fields with Zod and returns field-level translation error keys. */
 export function validateLoginInput(values: {
   email: string;
   password: string;
@@ -30,6 +31,7 @@ export function validateLoginInput(values: {
   return { success: false, fieldErrors };
 }
 
+/** Ensures post-login redirects stay on relative same-origin paths to prevent open-redirect attacks. */
 export function resolveSafeCallbackUrl(url?: string): string {
   if (!url) return "/dashboard";
   const trimmed = url.trim();
@@ -39,6 +41,7 @@ export function resolveSafeCallbackUrl(url?: string): string {
   return trimmed;
 }
 
+/** Maps Better Auth error codes and HTTP `429` rate-limit responses to localized error keys. */
 export function mapLoginErrorCode(
   code?: string,
   status?: number

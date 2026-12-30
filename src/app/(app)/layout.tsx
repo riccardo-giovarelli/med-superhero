@@ -2,6 +2,7 @@ import { Suspense, type ReactNode } from "react";
 import { AppShell } from "@/components/AppShell/AppShell";
 import { requireServerSession } from "@/lib/session";
 
+/** Verifies the server session and passes user profile fields into the authenticated AppShell. */
 async function AuthenticatedLayoutContent({
   children,
 }: {
@@ -23,6 +24,7 @@ async function AuthenticatedLayoutContent({
   );
 }
 
+/** Route-group layout protecting all authenticated application screens. */
 export default function AuthenticatedLayout({
   children,
 }: {

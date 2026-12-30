@@ -1,0 +1,115 @@
+{
+  "title": "Medications",
+  "subtitle": "Manage your catalog, active boxes, remaining units, and expiration dates.",
+  "addMedication": "Add medication",
+  "searchPlaceholder": "Search by name, ingredient, or dosage...",
+  "refresh": "Refresh",
+  "stats": {
+    "medications": "Medications",
+    "activeBoxes": "Active boxes",
+    "expiringSoon": "Expiring / expired"
+  },
+  "empty": {
+    "title": "No medications yet",
+    "description": "Add your first medication to start tracking boxes, remaining units, and expiration dates.",
+    "action": "Add first medication"
+  },
+  "noResults": {
+    "title": "No matching medications",
+    "description": "Try a different search term or clear your filter.",
+    "clear": "Clear search"
+  },
+  "units": {
+    "pill": "Pills",
+    "capsule": "Capsules",
+    "drop": "Drops",
+    "ml": "ml",
+    "sachet": "Sachets",
+    "puff": "Puffs",
+    "unit": "Units",
+    "other": "Other"
+  },
+  "boxStatus": {
+    "active": "Active",
+    "depleted": "Depleted",
+    "expired": "Expired",
+    "discarded": "Discarded"
+  },
+  "stockStatus": {
+    "inStock": "In stock",
+    "expiringSoon": "Expiring soon",
+    "expired": "Expired",
+    "outOfStock": "Out of stock"
+  },
+  "card": {
+    "unitsPerBox": "{count} per box",
+    "reorderLeadDays": "Alert {days}d before depletion",
+    "remainingLabel": "Remaining",
+    "activeBoxesLabel": "Active boxes",
+    "nextExpiryLabel": "Next expiry",
+    "noExpiry": "—",
+    "boxesTitle": "Boxes ({count})",
+    "addBox": "Add box",
+    "noBoxes": "No boxes registered yet. Add one to track stock and expiration dates.",
+    "expiresOn": "Expires {date}",
+    "decrementUnit": "Remove 1 unit",
+    "incrementUnit": "Add 1 unit",
+    "editMedication": "Edit medication",
+    "deleteMedication": "Delete medication",
+    "editBox": "Edit box",
+    "deleteBox": "Delete box",
+    "confirmDeleteMedication": "Delete \"{name}\" and all its boxes?",
+    "confirmDeleteBox": "Delete this box?",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "medicationForm": {
+    "createTitle": "Add medication",
+    "createDescription": "Register a new medication in your personal catalog.",
+    "editTitle": "Edit medication",
+    "editDescription": "Update medication details and default package settings.",
+    "name": "Medication name",
+    "namePlaceholder": "e.g. Ibuprofen",
+    "activeIngredient": "Active ingredient",
+    "activeIngredientPlaceholder": "e.g. Ibuprofen",
+    "dosage": "Dosage",
+    "dosagePlaceholder": "e.g. 400 mg",
+    "unitType": "Unit type",
+    "unitsPerBox": "Units per box",
+    "unitsPerBoxPlaceholder": "e.g. 30",
+    "reorderLeadDays": "Reorder alert lead days",
+    "reorderLeadDaysPlaceholder": "Default (7)",
+    "notes": "Notes",
+    "notesPlaceholder": "Take after meals, keep refrigerated, etc.",
+    "createSubmit": "Add medication",
+    "editSubmit": "Save changes",
+    "saving": "Saving..."
+  },
+  "boxForm": {
+    "createTitle": "Add box",
+    "createDescription": "Add a box for {name} to track remaining units and expiration date.",
+    "editTitle": "Edit box",
+    "editDescription": "Update stock quantity, expiration date, or status for {name}.",
+    "initialUnits": "Initial units",
+    "remainingUnits": "Remaining units",
+    "expiresAt": "Expiration date",
+    "status": "Status",
+    "notes": "Notes",
+    "notesPlaceholder": "Lot number, pharmacy, opened date, etc.",
+    "createSubmit": "Add box",
+    "editSubmit": "Save changes",
+    "saving": "Saving..."
+  },
+  "errors": {
+    "nameRequired": "Medication name is required.",
+    "dosageRequired": "Dosage is required.",
+    "unitsPerBoxInvalid": "Enter a positive number of units per box.",
+    "reorderLeadDaysInvalid": "Enter a whole number between 1 and 365.",
+    "initialUnitsInvalid": "Enter a positive number of initial units.",
+    "remainingUnitsInvalid": "Remaining units must be between 0 and initial units.",
+    "expiresAtRequired": "Select a valid expiration date.",
+    "loadFailed": "Could not load medications. Please try again.",
+    "saveFailed": "Could not save changes. Please try again.",
+    "deleteFailed": "Could not delete this item. Please try again."
+  }
+}

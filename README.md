@@ -26,6 +26,7 @@
 - **Therapy Schedules** — Organize recurring or time-bounded plans by time slot and day of the week.
 - **Automated Reorder Alerts** — Scheduled stock checks paired with Web Push notifications.
 - **Self-Hosted Auth & Security** — Email/password auth in PostgreSQL with DB-backed rate limiting and HTTP security headers.
+- **JSON:API v1.1 Domain API** — Standardized REST endpoints (`/api/v1/*`, `application/vnd.api+json`) with compound documents (`included`) and Zod-mapped `errors` pointers.
 - **Multilingual Mobile-First PWA** — English & Italian (`next-intl`, clean URLs) with automatic light/dark mode.
 
 ## AI-Assisted Engineering Workflow
@@ -33,7 +34,7 @@
 > Built with a structured **AI-assisted (agentic) engineering** workflow — combining rapid iteration with coding agents and strict human-led architecture, review, and quality gates.
 
 - **Human-led architecture** — Product scope, data modeling, self-hosted auth, privacy trade-offs, and UX decisions are directed and reviewed by the author.
-- **Explicit agent governance** — Repository rules are codified in [`AGENTS.md`](./AGENTS.md) (English development language, `ComponentName/` folder layout, and modular i18n dictionaries with compile-time key parity).
+- **Explicit agent governance** — Repository rules are codified in [`AGENTS.md`](./AGENTS.md) (English development language, **JSDoc** inline documentation, `ComponentName/` folder layout, **[JSON:API v1.1](https://jsonapi.org/)** domain APIs, and modular i18n dictionaries with compile-time key parity).
 - **Verification & Git workflow** — Features ship on dedicated branches (`feat/*`, `docs/*`) through Pull Requests, gated by `pnpm typecheck`, `pnpm lint`, `pnpm build`, and automated Vercel deployments.
 
 ## Architecture
@@ -41,7 +42,7 @@
 ```mermaid
 flowchart LR
     UI["Web App & PWA (React · Tailwind)"] <-->|"Login & Sessions"| Auth["Auth & Security (Better Auth · Rate Limit)"]
-    UI <-->|"App features"| Server["Next.js Server (i18n · Validation · Alerts)"]
+    UI <-->|"App features"| Server["Next.js Server (JSON:API v1.1 · i18n · Alerts)"]
     Auth <--> DB[("PostgreSQL (Drizzle ORM)")]
     Server <--> DB
     Server -.->|"Web Push"| UI
@@ -63,6 +64,7 @@ flowchart LR
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_17-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Drizzle ORM](https://img.shields.io/badge/Drizzle_ORM-C5F74F?style=for-the-badge&logo=drizzle&logoColor=000000)
 ![Better Auth](https://img.shields.io/badge/Better_Auth-18181B?style=for-the-badge)
+![JSON:API](https://img.shields.io/badge/JSON%3AAPI_1.1-0F766E?style=for-the-badge)
 ![Zod](https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white)
 ![Web Push / PWA](https://img.shields.io/badge/Web_Push_%2F_PWA-0F766E?style=for-the-badge)
 
@@ -71,6 +73,7 @@ flowchart LR
 ![pnpm](https://img.shields.io/badge/pnpm-F69220?style=for-the-badge&logo=pnpm&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![ESLint](https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white)
+![JSDoc](https://img.shields.io/badge/JSDoc-1F2937?style=for-the-badge)
 
 ## Getting Started
 

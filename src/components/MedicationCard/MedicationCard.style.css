@@ -1,0 +1,13 @@
+.medication-card__progress-track {
+  height: 0.375rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: var(--muted);
+}
+
+.medication-card__progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 200ms ease;
+}

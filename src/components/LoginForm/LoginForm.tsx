@@ -21,6 +21,7 @@ import type {
   LoginFormProps,
 } from "./LoginForm.type";
 
+/** Client-side email/password sign-in form integrated with Better Auth and localized error handling. */
 export function LoginForm({ callbackUrl }: LoginFormProps) {
   const t = useTranslations("Auth");
   const router = useRouter();
@@ -32,6 +33,7 @@ export function LoginForm({ callbackUrl }: LoginFormProps) {
   const [fieldErrors, setFieldErrors] = useState<LoginFieldErrors>({});
   const [formError, setFormError] = useState<LoginErrorCode | null>(null);
 
+  /** Validates credentials, calls `authClient.signIn.email`, and redirects to a safe internal URL. */
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isSubmitting) return;
@@ -96,7 +98,10 @@ export function LoginForm({ callbackUrl }: LoginFormProps) {
         ) : null}
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="login-email">{t("fields.email")}</Label>
+          <Label htmlFor="login-email" className="gap-1">
+            {t("fields.email")}
+            <span className="text-destructive" aria-hidden="true">*</span>
+          </Label>
           <Input
             id="login-email"
             name="email"
@@ -119,7 +124,10 @@ export function LoginForm({ callbackUrl }: LoginFormProps) {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="login-password">{t("fields.password")}</Label>
+          <Label htmlFor="login-password" className="gap-1">
+            {t("fields.password")}
+            <span className="text-destructive" aria-hidden="true">*</span>
+          </Label>
           <div className="relative">
             <Input
               id="login-password"

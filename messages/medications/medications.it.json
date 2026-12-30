@@ -1,0 +1,115 @@
+{
+  "title": "Farmaci",
+  "subtitle": "Gestisci anagrafica, scatole attive, unità residue e date di scadenza.",
+  "addMedication": "Aggiungi farmaco",
+  "searchPlaceholder": "Cerca per nome, principio attivo o dosaggio...",
+  "refresh": "Aggiorna",
+  "stats": {
+    "medications": "Farmaci",
+    "activeBoxes": "Scatole attive",
+    "expiringSoon": "In scadenza / scadute"
+  },
+  "empty": {
+    "title": "Nessun farmaco presente",
+    "description": "Aggiungi il tuo primo farmaco per monitorare scatole, unità residue e scadenze.",
+    "action": "Aggiungi primo farmaco"
+  },
+  "noResults": {
+    "title": "Nessun farmaco trovato",
+    "description": "Prova con un altro termine di ricerca o rimuovi il filtro.",
+    "clear": "Pulisci ricerca"
+  },
+  "units": {
+    "pill": "Pillole",
+    "capsule": "Capsule",
+    "drop": "Gocce",
+    "ml": "ml",
+    "sachet": "Bustine",
+    "puff": "Erogazioni",
+    "unit": "Unità",
+    "other": "Altro"
+  },
+  "boxStatus": {
+    "active": "Attiva",
+    "depleted": "Esaurita",
+    "expired": "Scaduta",
+    "discarded": "Smaltita"
+  },
+  "stockStatus": {
+    "inStock": "Disponibile",
+    "expiringSoon": "In scadenza",
+    "expired": "Scaduto",
+    "outOfStock": "Esaurito"
+  },
+  "card": {
+    "unitsPerBox": "{count} per scatola",
+    "reorderLeadDays": "Avviso {days}g prima",
+    "remainingLabel": "Residue",
+    "activeBoxesLabel": "Scatole attive",
+    "nextExpiryLabel": "Prossima scadenza",
+    "noExpiry": "—",
+    "boxesTitle": "Scatole ({count})",
+    "addBox": "Aggiungi scatola",
+    "noBoxes": "Nessuna scatola registrata. Aggiungine una per tracciare scorte e scadenza.",
+    "expiresOn": "Scade il {date}",
+    "decrementUnit": "Rimuovi 1 unità",
+    "incrementUnit": "Aggiungi 1 unità",
+    "editMedication": "Modifica farmaco",
+    "deleteMedication": "Elimina farmaco",
+    "editBox": "Modifica scatola",
+    "deleteBox": "Elimina scatola",
+    "confirmDeleteMedication": "Eliminare \"{name}\" e tutte le sue scatole?",
+    "confirmDeleteBox": "Eliminare questa scatola?",
+    "confirm": "Conferma",
+    "cancel": "Annulla"
+  },
+  "medicationForm": {
+    "createTitle": "Aggiungi farmaco",
+    "createDescription": "Registra un nuovo farmaco nel tuo catalogo personale.",
+    "editTitle": "Modifica farmaco",
+    "editDescription": "Aggiorna i dettagli e la confezione standard del farmaco.",
+    "name": "Nome farmaco",
+    "namePlaceholder": "es. Ibuprofene",
+    "activeIngredient": "Principio attivo",
+    "activeIngredientPlaceholder": "es. Ibuprofene",
+    "dosage": "Dosaggio",
+    "dosagePlaceholder": "es. 400 mg",
+    "unitType": "Tipo di unità",
+    "unitsPerBox": "Unità per scatola",
+    "unitsPerBoxPlaceholder": "es. 30",
+    "reorderLeadDays": "Giorni anticipo riordino",
+    "reorderLeadDaysPlaceholder": "Predefinito (7)",
+    "notes": "Note",
+    "notesPlaceholder": "Assumere dopo i pasti, conservare in frigo, ecc.",
+    "createSubmit": "Aggiungi farmaco",
+    "editSubmit": "Salva modifiche",
+    "saving": "Salvataggio..."
+  },
+  "boxForm": {
+    "createTitle": "Aggiungi scatola",
+    "createDescription": "Aggiungi una scatola per {name} per monitorare unità residue e scadenza.",
+    "editTitle": "Modifica scatola",
+    "editDescription": "Aggiorna quantità, data di scadenza o stato per {name}.",
+    "initialUnits": "Unità iniziali",
+    "remainingUnits": "Unità residue",
+    "expiresAt": "Data di scadenza",
+    "status": "Stato",
+    "notes": "Note",
+    "notesPlaceholder": "Lotto, farmacia, data apertura, ecc.",
+    "createSubmit": "Aggiungi scatola",
+    "editSubmit": "Salva modifiche",
+    "saving": "Salvataggio..."
+  },
+  "errors": {
+    "nameRequired": "Il nome del farmaco è obbligatorio.",
+    "dosageRequired": "Il dosaggio è obbligatorio.",
+    "unitsPerBoxInvalid": "Inserisci un numero positivo di unità per scatola.",
+    "reorderLeadDaysInvalid": "Inserisci un numero intero tra 1 e 365.",
+    "initialUnitsInvalid": "Inserisci un numero positivo di unità iniziali.",
+    "remainingUnitsInvalid": "Le unità residue devono essere comprese tra 0 e quelle iniziali.",
+    "expiresAtRequired": "Seleziona una data di scadenza valida.",
+    "loadFailed": "Impossibile caricare i farmaci. Riprova.",
+    "saveFailed": "Impossibile salvare le modifiche. Riprova.",
+    "deleteFailed": "Impossibile eliminare l'elemento. Riprova."
+  }
+}

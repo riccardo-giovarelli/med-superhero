@@ -7,10 +7,12 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { key: "settings", href: "/settings" },
 ] as const;
 
+/** Returns `true` when `pathname` matches `href` or sits under its nested route segment. */
 export function isNavItemActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/** Derives up to two uppercase avatar initials from `firstName`/`lastName`, falling back to `name`. */
 export function getUserInitials(
   user: Pick<AppShellUser, "firstName" | "lastName" | "name">
 ): string {

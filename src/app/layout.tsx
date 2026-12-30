@@ -50,6 +50,7 @@ export const viewport: Viewport = {
   ],
 };
 
+/** Root HTML shell wrapping all routes in a Suspense-bounded internationalization provider. */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html

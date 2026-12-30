@@ -8,11 +8,13 @@ import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 import type { LogoutButtonProps } from "./LogoutButton.type";
 
+/** Button that signs out the current Better Auth session and redirects to `/login`. */
 export function LogoutButton({ className, compact = false }: LogoutButtonProps) {
   const t = useTranslations("Common.auth");
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
 
+  /** Terminates the active session via Better Auth and refreshes router state. */
   async function handleLogout() {
     if (isPending) return;
 
