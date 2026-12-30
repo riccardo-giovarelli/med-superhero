@@ -1,18 +1,38 @@
-# Med Superhero
+<div align="center">
 
-A personal, mobile-first Progressive Web App (PWA) for managing medications, stock boxes, expiration dates, therapy schedules, and automated reorder alerts.
+<img src="./public/icons/icon.svg" alt="Med Superhero logo" width="72" height="72" />
 
-> **Project status:** Work in progress — this application is currently under active development.
+<h1>Med Superhero</h1>
 
-## Purpose & Key Features
+<p>Personal, mobile-first PWA for managing medications, stock boxes, therapy schedules, and reorder alerts.</p>
 
-- **Medication Catalog** — Keep track of medications, active ingredients, dosages, unit types (`pill`, `capsule`, `drop`, `ml`, `sachet`, `puff`, `unit`, `other`), and units per box.
-- **Box & Expiration Tracking** — Monitor individual boxes with initial/remaining units, expiration dates, and lifecycle status (`active`, `depleted`, `expired`, `discarded`).
-- **Therapy Schedules** — Define ongoing or time-bounded therapies with doses assigned to time slots (`morning`, `lunch`, `dinner`, `evening`, `bedtime`, `custom`), optional scheduled times, and ISO days of the week.
-- **Smart Alerts via Web Push** — Configurable reorder lead days (global or per-medication) and expiration warning thresholds, paired with a daily scheduled check (`/api/cron/check-stock`) and Service Worker push notifications.
-- **Self-Hosted Authentication** — Email/password authentication backed by PostgreSQL with session management handled directly inside the app.
-- **Multilingual (`EN` / `IT`)** — Powered by `next-intl` with cookie persistence, `Accept-Language` fallback, and clean URLs (no locale prefixes).
-- **Mobile-First PWA** — Installable web app with web app manifest, automatic light/dark mode, and safe-area aware styling.
+<p>
+  <a href="https://med-superhero.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-med--superhero.vercel.app-0F766E?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" /></a>
+  <img src="https://img.shields.io/badge/Status-In_Development-F59E0B?style=for-the-badge" alt="Status: In Development" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-All_Rights_Reserved-18181B?style=for-the-badge" alt="License: All Rights Reserved" /></a>
+</p>
+
+<p>
+  <a href="#overview">Overview</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#tech-stack">Tech Stack</a> ·
+  <a href="#getting-started">Getting Started</a>
+</p>
+
+</div>
+
+---
+
+> [!NOTE]
+> **Work in progress** — This application is currently under active development. Feel free to explore the [live demo](https://med-superhero.vercel.app) and register a test account.
+
+## Overview
+
+- **Medication & Box Inventory** — Track medications, dosages, remaining units, and expiration dates.
+- **Therapy Schedules** — Organize recurring or time-bounded plans by time slot and day of the week.
+- **Automated Reorder Alerts** — Scheduled stock checks paired with Web Push notifications.
+- **Self-Hosted Auth & Security** — Email/password auth in PostgreSQL with DB-backed rate limiting and HTTP security headers.
+- **Multilingual Mobile-First PWA** — English & Italian (`next-intl`, clean URLs) with automatic light/dark mode.
 
 ## AI-Assisted Engineering Workflow
 
@@ -21,6 +41,19 @@ A personal, mobile-first Progressive Web App (PWA) for managing medications, sto
 - **Human-led architecture** — Product scope, data modeling, self-hosted auth, privacy trade-offs, and UX decisions are directed and reviewed by the author.
 - **Explicit agent governance** — Repository rules are codified in [`AGENTS.md`](./AGENTS.md) (English development language, `ComponentName/` folder layout, and modular i18n dictionaries with compile-time key parity).
 - **Verification & Git workflow** — Features ship on dedicated branches (`feat/*`, `docs/*`) through Pull Requests, gated by `pnpm typecheck`, `pnpm lint`, `pnpm build`, and automated Vercel deployments.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Client["Browser / Mobile PWA"] --> Next["Next.js 16 (App Router · Proxy · next-intl)"]
+    Next --> Auth["Better Auth (Sessions · DB Rate Limit)"]
+    Next --> ORM["Drizzle ORM"]
+    Auth --> DB[("PostgreSQL (Neon / Docker)")]
+    ORM --> DB
+    Cron["Vercel Cron (/api/cron/check-stock)"] --> Push["Web Push + Service Worker"]
+    Push --> Client
+```
 
 ## Tech Stack
 
@@ -49,67 +82,48 @@ A personal, mobile-first Progressive Web App (PWA) for managing medications, sto
 
 ## Getting Started
 
-Run the application locally on your machine by following the steps below.
-
-### Prerequisites
-
-- **Node.js** 20+
-- **pnpm** v12 (via [Corepack](https://nodejs.org/api/corepack.html) or global install)
-- **Docker** & **Docker Compose** (for local PostgreSQL)
-
-### 1. Clone the repository
+**Prerequisites:** Node.js 20+, [pnpm](https://pnpm.io/) v12, Docker & Docker Compose.
 
 ```bash
+# 1. Clone the repository
 git clone https://github.com/riccardo-giovarelli/med-superhero.git
 cd med-superhero
-```
 
-### 2. Install dependencies
-
-```bash
+# 2. Install dependencies
 pnpm install
-```
 
-### 3. Configure environment variables
-
-Copy the example environment file:
-
-```bash
+# 3. Configure environment variables
 cp .env.example .env.local
+
+# 4. Start local PostgreSQL
+docker compose up -d
+
+# 5. Push the database schema
+pnpm db:push
+
+# 6. Start the development server
+pnpm dev
 ```
 
-Then update `.env.local` with your values:
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+<details>
+<summary><strong>Environment variables reference</strong></summary>
+
+<br />
 
 | Variable | Description |
 | :--- | :--- |
 | `DATABASE_URL` | PostgreSQL connection string (matches `docker-compose.yml` out of the box) |
 | `BETTER_AUTH_SECRET` | Random secret key — generate with `openssl rand -hex 32` |
 | `BETTER_AUTH_URL` | Server base URL (default: `http://localhost:3000`) |
-| `NEXT_PUBLIC_APP_URL` | Public app URL used by the auth client (default: `http://localhost:3000`) |
+| `NEXT_PUBLIC_APP_URL` | Public app URL used for metadata and origins (default: `http://localhost:3000`) |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Web Push public key — generate with `pnpm exec web-push generate-vapid-keys` |
 | `VAPID_PRIVATE_KEY` | Web Push private key — generated together with the public key |
 | `VAPID_SUBJECT` | Contact URI for Web Push (e.g. `mailto:you@example.com`) |
 | `CRON_SECRET` | Secret protecting `/api/cron/check-stock` — generate with `openssl rand -hex 24` |
 
-### 4. Start PostgreSQL
-
-```bash
-docker compose up -d
-```
-
-### 5. Push the database schema
-
-```bash
-pnpm db:push
-```
-
-### 6. Run the development server
-
-```bash
-pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+</details>
 
 ## Available Scripts
 
