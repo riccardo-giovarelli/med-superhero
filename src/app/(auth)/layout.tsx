@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft, Pill } from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
+import { LegalFooter } from "@/components/LegalFooter/LegalFooter";
 
 /** Localized header and centered container shared by `/login` and `/register`. */
 async function AuthLayoutContent({ children }: { children: ReactNode }) {
@@ -35,6 +36,8 @@ async function AuthLayoutContent({ children }: { children: ReactNode }) {
           <span>{tAuth("backToHome")}</span>
         </Link>
       </main>
+
+      <LegalFooter />
     </div>
   );
 }

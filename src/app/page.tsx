@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
+import { LegalFooter } from "@/components/LegalFooter/LegalFooter";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -169,6 +170,8 @@ async function HomeContent() {
           </Card>
         </section>
       </main>
+
+      <LegalFooter />
     </div>
   );
 }

@@ -11,6 +11,9 @@ export const registerSchema = z
     email: z.string().trim().email("emailInvalid"),
     password: z.string().min(8, "passwordTooShort"),
     confirmPassword: z.string(),
+    acceptedConsent: z.boolean().refine((value) => value === true, {
+      message: "consentRequired",
+    }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "passwordsMismatch",
@@ -24,6 +27,7 @@ export function validateRegisterInput(values: {
   email: string;
   password: string;
   confirmPassword: string;
+  acceptedConsent: boolean;
 }):
   | { success: true; data: z.infer<typeof registerSchema> }
   | { success: false; fieldErrors: RegisterFieldErrors } {
@@ -45,6 +49,8 @@ export function validateRegisterInput(values: {
       fieldErrors.password = "passwordTooShort";
     } else if (field === "confirmPassword" && !fieldErrors.confirmPassword) {
       fieldErrors.confirmPassword = "passwordsMismatch";
+    } else if (field === "acceptedConsent" && !fieldErrors.acceptedConsent) {
+      fieldErrors.acceptedConsent = "consentRequired";
     }
   }
 
@@ -73,6 +79,8 @@ export function mapRegisterErrorCode(
       return "passwordTooShort";
     case "INVALID_EMAIL":
       return "emailInvalid";
+    case "CONSENT_REQUIRED":
+      return "consentRequired";
     case "TOO_MANY_REQUESTS":
       return "tooManyRequests";
     default:

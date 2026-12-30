@@ -4,12 +4,13 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { AlertCircle, Eye, EyeOff, Loader2 } from "lucide-react";
+import { AlertCircle, AlertTriangle, Eye, EyeOff, Loader2 } from "lucide-react";
 import { AuthCard } from "@/components/AuthCard/AuthCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
+import { CURRENT_POLICY_VERSION } from "@/lib/legal";
 import {
   formatFullName,
   mapRegisterErrorCode,
@@ -30,6 +31,7 @@ export function RegisterForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [acceptedConsent, setAcceptedConsent] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -48,6 +50,7 @@ export function RegisterForm() {
       email,
       password,
       confirmPassword,
+      acceptedConsent,
     });
 
     if (!validation.success) {
@@ -68,6 +71,7 @@ export function RegisterForm() {
         lastName: validation.data.lastName,
         email: validation.data.email,
         password: validation.data.password,
+        privacyPolicyVersion: CURRENT_POLICY_VERSION,
       });
 
       if (result.error) {
@@ -103,6 +107,17 @@ export function RegisterForm() {
       }
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+        <div
+          role="note"
+          className="flex items-start gap-2 rounded-lg border border-warning/30 bg-warning-subtle px-3 py-2 text-xs text-warning-subtle-foreground"
+        >
+          <AlertTriangle
+            className="mt-0.5 size-3.5 shrink-0"
+            aria-hidden="true"
+          />
+          <span>{t("register.demoNotice")}</span>
+        </div>
+
         {formError ? (
           <div
             role="alert"
@@ -307,6 +322,62 @@ export function RegisterForm() {
               className="text-xs text-destructive"
             >
               {t(`errors.${fieldErrors.confirmPassword}`)}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-start gap-2.5">
+            <input
+              id="register-consent"
+              name="acceptedConsent"
+              type="checkbox"
+              checked={acceptedConsent}
+              onChange={(event) => setAcceptedConsent(event.target.checked)}
+              aria-invalid={Boolean(fieldErrors.acceptedConsent)}
+              aria-describedby={
+                fieldErrors.acceptedConsent
+                  ? "register-consent-error"
+                  : undefined
+              }
+              disabled={isSubmitting}
+              className="mt-0.5 size-4 shrink-0 rounded border border-input accent-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              required
+            />
+            <label
+              htmlFor="register-consent"
+              className="text-xs leading-relaxed text-muted-foreground"
+            >
+              {t.rich("fields.consentLabel", {
+                terms: (chunks) => (
+                  <Link
+                    href="/terms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-primary underline underline-offset-4 hover:opacity-80"
+                  >
+                    {chunks}
+                  </Link>
+                ),
+                privacy: (chunks) => (
+                  <Link
+                    href="/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-primary underline underline-offset-4 hover:opacity-80"
+                  >
+                    {chunks}
+                  </Link>
+                ),
+              })}{" "}
+              <span className="text-destructive" aria-hidden="true">
+                *
+              </span>
+            </label>
+          </div>
+          {fieldErrors.acceptedConsent ? (
+            <p id="register-consent-error" className="text-xs text-destructive">
+              {t(`errors.${fieldErrors.acceptedConsent}`)}
             </p>
           ) : null}
         </div>
