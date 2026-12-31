@@ -1,19 +1,28 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { ComingSoonCard } from "@/components/ComingSoonCard/ComingSoonCard";
+import { TherapiesWorkspace } from "@/components/TherapiesWorkspace/TherapiesWorkspace";
+import { requireServerSession } from "@/lib/session";
+import { listUserTherapiesWithDetails } from "@/lib/therapies/dal";
 
 export const metadata: Metadata = {
   title: "Therapies",
 };
 
-/** Renders the localized placeholder card for the therapies section. */
+/** Loads the authenticated user's therapies, doses, medications, and reorder defaults for SSR hydration. */
 async function TherapiesContent() {
-  const t = await getTranslations("Dashboard.sections.therapies");
-  return <ComingSoonCard title={t("title")} description={t("description")} />;
+  const session = await requireServerSession();
+  const data = await listUserTherapiesWithDetails(session.user.id);
+
+  return (
+    <TherapiesWorkspace
+      initialTherapies={data.therapies}
+      initialMedications={data.medications}
+      defaultReorderLeadDays={data.defaultReorderLeadDays}
+    />
+  );
 }
 
-/** Authenticated therapies route (`/therapies`) wrapped in Suspense. */
+/** Authenticated therapies management route (`/therapies`) wrapped in Suspense. */
 export default function TherapiesPage() {
   return (
     <Suspense fallback={null}>

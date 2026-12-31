@@ -1,0 +1,133 @@
+{
+  "title": "Terapie",
+  "subtitle": "Organizza i piani ricorrenti, le dosi giornaliere e monitora l'autonomia dei tuoi farmaci.",
+  "addTherapy": "Aggiungi terapia",
+  "searchPlaceholder": "Cerca per nome terapia, descrizione o farmaco...",
+  "refresh": "Aggiorna",
+  "stats": {
+    "activeTherapies": "Terapie attive",
+    "scheduledDoses": "Dosi pianificate",
+    "reorderAlerts": "Avvisi riordino"
+  },
+  "coverage": {
+    "title": "Autonomia e copertura",
+    "subtitle": "Giorni stimati residui in base alle terapie attive e alle scorte utilizzabili.",
+    "daysRemaining": "{days}g residui",
+    "outOfStock": "Esaurito",
+    "reorderSoon": "Riordina presto",
+    "healthy": "Coperto",
+    "unitsLeft": "{count} utilizzabili",
+    "weeklyUsage": "{count}/sett.",
+    "alertThreshold": "Avviso a {days}g",
+    "noActiveUsage": "Attiva una terapia e aggiungi una dose per vedere la stima di autonomia."
+  },
+  "empty": {
+    "title": "Nessuna terapia presente",
+    "description": "Crea il tuo primo piano terapeutico e pianifica le dosi per monitorare automaticamente l'autonomia.",
+    "action": "Crea prima terapia"
+  },
+  "noResults": {
+    "title": "Nessuna terapia trovata",
+    "description": "Prova con un altro termine di ricerca o rimuovi il filtro.",
+    "clear": "Pulisci ricerca"
+  },
+  "lifecycle": {
+    "active": "Attiva",
+    "paused": "In pausa",
+    "scheduled": "Programmata",
+    "ended": "Conclusa"
+  },
+  "timeSlots": {
+    "morning": "Mattina",
+    "lunch": "Pranzo",
+    "dinner": "Cena",
+    "evening": "Sera",
+    "bedtime": "Prima di dormire",
+    "custom": "Personalizzato"
+  },
+  "daysShort": {
+    "1": "Lun",
+    "2": "Mar",
+    "3": "Mer",
+    "4": "Gio",
+    "5": "Ven",
+    "6": "Sab",
+    "7": "Dom"
+  },
+  "everyDay": "Ogni giorno",
+  "card": {
+    "ongoing": "In corso",
+    "dateRange": "{start} – {end}",
+    "toggleActive": "Attiva o metti in pausa la terapia",
+    "toggleItemActive": "Attiva o metti in pausa la dose",
+    "dosesTitle": "Dosi pianificate ({count})",
+    "addDose": "Aggiungi dose",
+    "noDoses": "Nessuna dose pianificata. Aggiungi un farmaco a questa terapia.",
+    "doseSummary": "{amount} {unit}",
+    "unknownMedication": "Farmaco rimosso",
+    "pausedBadge": "In pausa",
+    "editTherapy": "Modifica terapia",
+    "deleteTherapy": "Elimina terapia",
+    "editDose": "Modifica dose",
+    "deleteDose": "Elimina dose",
+    "confirmDeleteTherapy": "Eliminare \"{name}\" e tutte le dosi pianificate?",
+    "confirmDeleteDose": "Eliminare questa dose?",
+    "confirm": "Conferma",
+    "cancel": "Annulla"
+  },
+  "therapyForm": {
+    "createTitle": "Aggiungi terapia",
+    "createDescription": "Definisci un nuovo piano terapeutico con le relative date di validità.",
+    "editTitle": "Modifica terapia",
+    "editDescription": "Aggiorna dettagli, periodo di validità o stato della terapia.",
+    "name": "Nome terapia",
+    "namePlaceholder": "es. Piano pressione mattutino",
+    "description": "Descrizione",
+    "descriptionPlaceholder": "Obiettivo, indicazioni del medico o promemoria.",
+    "startDate": "Data di inizio",
+    "endDate": "Data di fine",
+    "endDateHint": "Lascia vuoto per una terapia continuativa.",
+    "isActive": "Terapia attiva",
+    "createSubmit": "Aggiungi terapia",
+    "editSubmit": "Salva modifiche",
+    "saving": "Salvataggio..."
+  },
+  "itemForm": {
+    "createTitle": "Aggiungi dose",
+    "createDescription": "Pianifica l'assunzione di un farmaco per {name}.",
+    "editTitle": "Modifica dose",
+    "editDescription": "Aggiorna dosaggio, fascia oraria o giorni per {name}.",
+    "noMedicationsTitle": "Nessun farmaco in catalogo",
+    "noMedicationsDescription": "Aggiungi almeno un farmaco prima di pianificare una dose in terapia.",
+    "goToMedications": "Vai ai farmaci",
+    "medication": "Farmaco",
+    "medicationPlaceholder": "Seleziona un farmaco",
+    "doseAmount": "Quantità dose",
+    "doseAmountUnit": "Unità: {unit}",
+    "timeSlot": "Fascia oraria",
+    "customTimeLabel": "Etichetta fascia personalizzata",
+    "customTimeLabelPlaceholder": "es. Metà pomeriggio",
+    "scheduledTime": "Orario previsto",
+    "daysOfWeek": "Giorni della settimana",
+    "selectAllDays": "Ogni giorno",
+    "isActive": "Dose attiva",
+    "notes": "Note",
+    "notesPlaceholder": "Assumere con acqua, 30 minuti prima di colazione, ecc.",
+    "createSubmit": "Aggiungi dose",
+    "editSubmit": "Salva modifiche",
+    "saving": "Salvataggio..."
+  },
+  "errors": {
+    "nameRequired": "Il nome della terapia è obbligatorio.",
+    "startDateRequired": "Seleziona una data di inizio valida.",
+    "endDateInvalid": "La data di fine non può precedere la data di inizio.",
+    "medicationRequired": "Seleziona un farmaco.",
+    "doseAmountInvalid": "Inserisci una quantità di dose positiva.",
+    "customTimeLabelRequired": "Inserisci un'etichetta per la fascia personalizzata.",
+    "scheduledTimeInvalid": "Usa il formato HH:mm (es. 08:30).",
+    "daysRequired": "Seleziona almeno un giorno della settimana.",
+    "loadFailed": "Impossibile caricare le terapie. Riprova.",
+    "saveFailed": "Impossibile salvare le modifiche. Riprova.",
+    "deleteFailed": "Impossibile eliminare l'elemento. Riprova."
+  }
+}

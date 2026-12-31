@@ -1,0 +1,7 @@
+.therapy-card__item {
+  transition: opacity 150ms ease, border-color 150ms ease;
+}
+
+.therapy-card__item--paused {
+  opacity: 0.68;
+}

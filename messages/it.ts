@@ -5,6 +5,7 @@ import dashboard from "./dashboard/dashboard.it.json";
 import home from "./home/home.it.json";
 import legal from "./legal/legal.it.json";
 import medications from "./medications/medications.it.json";
+import therapies from "./therapies/therapies.it.json";
 
 const messages = {
   Auth: auth,
@@ -13,6 +14,7 @@ const messages = {
   Home: home,
   Legal: legal,
   Medications: medications,
+  Therapies: therapies,
 } satisfies typeof enMessages;
 
 export default messages;
