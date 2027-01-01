@@ -27,7 +27,14 @@ export const medicationCreateAttributesSchema = z.object({
     .trim()
     .min(1, "Dosage is required.")
     .max(80, "Dosage must be at most 80 characters."),
-  unitType: z.enum(MEDICATION_UNIT_TYPES).default("pill"),
+  dosageUnit: z
+    .string()
+    .trim()
+    .max(30, "Dosage unit must be at most 30 characters.")
+    .transform((value) => (value.length > 0 ? value : null))
+    .nullable()
+    .optional(),
+  unitType: z.enum(MEDICATION_UNIT_TYPES).default("tablet"),
   unitsPerBox: z.number().finite().positive("Units per box must be greater than 0."),
   reorderLeadDays: z
     .number()

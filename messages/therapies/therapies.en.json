@@ -1,0 +1,133 @@
+{
+  "title": "Therapies",
+  "subtitle": "Organize recurring plans, daily dose schedules, and monitor your medication autonomy.",
+  "addTherapy": "Add therapy",
+  "searchPlaceholder": "Search by therapy name, description, or medication...",
+  "refresh": "Refresh",
+  "stats": {
+    "activeTherapies": "Active therapies",
+    "scheduledDoses": "Scheduled doses",
+    "reorderAlerts": "Reorder alerts"
+  },
+  "coverage": {
+    "title": "Autonomy & Coverage",
+    "subtitle": "Estimated remaining days based on your active therapies and usable stock.",
+    "daysRemaining": "{days}d left",
+    "outOfStock": "Out of stock",
+    "reorderSoon": "Reorder soon",
+    "healthy": "Covered",
+    "unitsLeft": "{count} usable",
+    "weeklyUsage": "{count}/week",
+    "alertThreshold": "Alert at {days}d",
+    "noActiveUsage": "Activate a therapy and add a dose to see stock autonomy estimates."
+  },
+  "empty": {
+    "title": "No therapies yet",
+    "description": "Create your first therapy plan and schedule daily doses to track medication autonomy automatically.",
+    "action": "Create first therapy"
+  },
+  "noResults": {
+    "title": "No matching therapies",
+    "description": "Try a different search term or clear your filter.",
+    "clear": "Clear search"
+  },
+  "lifecycle": {
+    "active": "Active",
+    "paused": "Paused",
+    "scheduled": "Scheduled",
+    "ended": "Ended"
+  },
+  "timeSlots": {
+    "morning": "Morning",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "evening": "Evening",
+    "bedtime": "Bedtime",
+    "custom": "Custom"
+  },
+  "daysShort": {
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri",
+    "6": "Sat",
+    "7": "Sun"
+  },
+  "everyDay": "Every day",
+  "card": {
+    "ongoing": "Ongoing",
+    "dateRange": "{start} – {end}",
+    "toggleActive": "Toggle therapy active status",
+    "toggleItemActive": "Toggle dose active status",
+    "dosesTitle": "Scheduled doses ({count})",
+    "addDose": "Add dose",
+    "noDoses": "No doses scheduled yet. Add a medication dose to this therapy.",
+    "doseSummary": "{amount} {unit}",
+    "unknownMedication": "Removed medication",
+    "pausedBadge": "Paused",
+    "editTherapy": "Edit therapy",
+    "deleteTherapy": "Delete therapy",
+    "editDose": "Edit dose",
+    "deleteDose": "Delete dose",
+    "confirmDeleteTherapy": "Delete \"{name}\" and all its scheduled doses?",
+    "confirmDeleteDose": "Delete this dose?",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "therapyForm": {
+    "createTitle": "Add therapy",
+    "createDescription": "Define a new therapy plan with its active date window.",
+    "editTitle": "Edit therapy",
+    "editDescription": "Update therapy details, schedule dates, or active status.",
+    "name": "Therapy name",
+    "namePlaceholder": "e.g. Morning blood pressure plan",
+    "description": "Description",
+    "descriptionPlaceholder": "Clinical goal, prescribing doctor notes, or reminders.",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "endDateHint": "Leave empty for an ongoing therapy.",
+    "isActive": "Active therapy",
+    "createSubmit": "Add therapy",
+    "editSubmit": "Save changes",
+    "saving": "Saving..."
+  },
+  "itemForm": {
+    "createTitle": "Add dose",
+    "createDescription": "Schedule a medication dose for {name}.",
+    "editTitle": "Edit dose",
+    "editDescription": "Update dose amount, timing, or weekdays for {name}.",
+    "noMedicationsTitle": "No medications in your catalog yet",
+    "noMedicationsDescription": "Add at least one medication before scheduling a therapy dose.",
+    "goToMedications": "Go to medications",
+    "medication": "Medication",
+    "medicationPlaceholder": "Select a medication",
+    "doseAmount": "Dose amount",
+    "doseAmountUnit": "Unit: {unit}",
+    "timeSlot": "Time slot",
+    "customTimeLabel": "Custom time label",
+    "customTimeLabelPlaceholder": "e.g. Mid-afternoon",
+    "scheduledTime": "Scheduled time",
+    "daysOfWeek": "Days of week",
+    "selectAllDays": "Every day",
+    "isActive": "Active dose",
+    "notes": "Notes",
+    "notesPlaceholder": "Take with water, 30 minutes before breakfast, etc.",
+    "createSubmit": "Add dose",
+    "editSubmit": "Save changes",
+    "saving": "Saving..."
+  },
+  "errors": {
+    "nameRequired": "Therapy name is required.",
+    "startDateRequired": "Select a valid start date.",
+    "endDateInvalid": "End date cannot be earlier than start date.",
+    "medicationRequired": "Select a medication.",
+    "doseAmountInvalid": "Enter a positive dose amount.",
+    "customTimeLabelRequired": "Enter a label for the custom time slot.",
+    "scheduledTimeInvalid": "Use HH:mm format (e.g. 08:30).",
+    "daysRequired": "Select at least one day of the week.",
+    "loadFailed": "Could not load therapies. Please try again.",
+    "saveFailed": "Could not save changes. Please try again.",
+    "deleteFailed": "Could not delete this item. Please try again."
+  }
+}

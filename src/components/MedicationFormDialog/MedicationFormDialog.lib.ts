@@ -5,6 +5,7 @@ export interface MedicationFormValues {
   name: string;
   activeIngredient: string;
   dosage: string;
+  dosageUnit: string;
   unitType: MedicationUnitType;
   unitsPerBox: string;
   reorderLeadDays: string;
@@ -19,6 +20,7 @@ export function validateMedicationFormValues(values: MedicationFormValues): {
     name: string;
     activeIngredient: string | null;
     dosage: string;
+    dosageUnit: string | null;
     unitType: MedicationUnitType;
     unitsPerBox: number;
     reorderLeadDays: number | null;
@@ -64,6 +66,7 @@ export function validateMedicationFormValues(values: MedicationFormValues): {
       name,
       activeIngredient: values.activeIngredient.trim() || null,
       dosage,
+      dosageUnit: values.dosageUnit.trim() || null,
       unitType: values.unitType,
       unitsPerBox,
       reorderLeadDays,

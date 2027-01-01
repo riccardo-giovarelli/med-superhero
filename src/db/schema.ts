@@ -105,6 +105,7 @@ export const medicationUnitEnum = pgEnum("medication_unit", [
   "puff",
   "unit",
   "other",
+  "tablet",
 ]);
 
 export const timeSlotEnum = pgEnum("time_slot", [
@@ -153,8 +154,10 @@ export const medications = pgTable(
       .references(() => user.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
     activeIngredient: text("active_ingredient"),
-    /** E.g. "500 mg", "50 mcg", "20 mg/ml" */
+    /** Strength or dosage value (e.g. "500", "50", or "20 mg/ml") */
     dosage: text("dosage").notNull(),
+    /** Optional unit of measurement for the dosage (e.g. "mg", "mcg", "ml") */
+    dosageUnit: text("dosage_unit"),
     unitType: medicationUnitEnum("unit_type").notNull().default("pill"),
     /** Standard units per box/package (e.g. 30 pills, 600 drops) */
     unitsPerBox: doublePrecision("units_per_box").notNull(),

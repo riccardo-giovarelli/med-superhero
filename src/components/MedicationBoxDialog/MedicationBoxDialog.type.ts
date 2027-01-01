@@ -11,14 +11,11 @@ export interface MedicationBoxDialogProps {
   onSaved: () => Promise<void>;
 }
 
-export type MedicationBoxFormFieldKey =
-  | "initialUnits"
-  | "remainingUnits"
-  | "expiresAt";
+export type MedicationBoxFormFieldKey = "quantity" | "expiresAt";
 
 export type MedicationBoxFormErrorKey =
-  | "initialUnitsInvalid"
-  | "remainingUnitsInvalid"
+  | "quantityPositiveInvalid"
+  | "quantityNonNegativeInvalid"
   | "expiresAtRequired";
 
 export type MedicationBoxFormErrors = Partial<

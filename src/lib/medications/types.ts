@@ -4,6 +4,7 @@ import type {
 } from "@/lib/jsonapi/types";
 
 export const MEDICATION_UNIT_TYPES = [
+  "tablet",
   "pill",
   "capsule",
   "drop",
@@ -29,6 +30,7 @@ export interface MedicationAttributes {
   name: string;
   activeIngredient: string | null;
   dosage: string;
+  dosageUnit: string | null;
   unitType: MedicationUnitType;
   unitsPerBox: number;
   reorderLeadDays: number | null;
@@ -86,6 +88,7 @@ export interface MedicationWithBoxes {
   name: string;
   activeIngredient: string | null;
   dosage: string;
+  dosageUnit: string | null;
   unitType: MedicationUnitType;
   unitsPerBox: number;
   reorderLeadDays: number | null;
