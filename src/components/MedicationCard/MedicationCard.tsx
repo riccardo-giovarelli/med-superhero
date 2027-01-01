@@ -22,6 +22,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import {
+  formatMedicationDisplayName,
+  getDisplayUnitKey,
+} from "@/lib/medications/format";
 import { cn } from "@/lib/utils";
 import {
   formatShortDate,
@@ -61,6 +65,13 @@ export function MedicationCard({
   const [isDeletingMed, setIsDeletingMed] = useState(false);
 
   const summary = getMedicationSummary(medication);
+  const displayName = formatMedicationDisplayName(
+    medication.name,
+    medication.dosage,
+    medication.dosageUnit
+  );
+  const displayUnitLabel = t(`units.${getDisplayUnitKey(medication.unitType)}`);
+  const displayUnitLower = displayUnitLabel.toLowerCase();
 
   /** Deletes the medication after inline confirmation and resets busy state. */
   async function handleConfirmDeleteMedication() {
@@ -104,11 +115,8 @@ export function MedicationCard({
           <div className="flex min-w-0 flex-col gap-1">
             <div className="flex flex-wrap items-center gap-2">
               <CardTitle className="truncate text-lg font-semibold">
-                {medication.name}
+                {displayName}
               </CardTitle>
-              <Badge variant="outline" className="font-normal">
-                {medication.dosage}
-              </Badge>
             </div>
             <CardDescription className="truncate">
               {[
@@ -146,7 +154,7 @@ export function MedicationCard({
         <div className="grid grid-cols-3 gap-2 rounded-lg bg-muted/60 p-2.5 text-center">
           <div className="flex flex-col gap-0.5">
             <span className="text-[11px] text-muted-foreground">
-              {t("card.remainingLabel")}
+              {displayUnitLabel}
             </span>
             <span className="text-sm font-semibold tabular-nums text-foreground">
               {formatUnits(summary.totalRemaining)}
@@ -179,7 +187,7 @@ export function MedicationCard({
         {confirmDeleteMed ? (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-destructive-subtle px-3 py-2 text-xs text-destructive-subtle-foreground">
             <span>
-              {t("card.confirmDeleteMedication", { name: medication.name })}
+              {t("card.confirmDeleteMedication", { name: displayName })}
             </span>
             <div className="flex items-center gap-1.5">
               <Button
@@ -268,7 +276,10 @@ export function MedicationCard({
                     <div className="flex min-w-0 flex-wrap items-center gap-1.5">
                       <span className="text-sm font-semibold tabular-nums text-foreground">
                         {formatUnits(box.remainingUnits)} /{" "}
-                        {formatUnits(box.initialUnits)}
+                        {formatUnits(box.initialUnits)}{" "}
+                        <span className="text-xs font-normal text-muted-foreground">
+                          {displayUnitLower}
+                        </span>
                       </span>
                       <Badge
                         variant="outline"

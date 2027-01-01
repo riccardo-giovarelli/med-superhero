@@ -11,7 +11,6 @@
   },
   "empty": {
     "title": "Nessun farmaco presente",
-    "description": "Aggiungi il tuo primo farmaco per monitorare scatole, unità residue e scadenze.",
     "action": "Aggiungi primo farmaco"
   },
   "noResults": {
@@ -20,6 +19,7 @@
     "clear": "Pulisci ricerca"
   },
   "units": {
+    "tablet": "Compresse",
     "pill": "Pillole",
     "capsule": "Capsule",
     "drop": "Gocce",
@@ -73,9 +73,11 @@
     "activeIngredient": "Principio attivo",
     "activeIngredientPlaceholder": "es. Ibuprofene",
     "dosage": "Dosaggio",
-    "dosagePlaceholder": "es. 400 mg",
+    "dosagePlaceholder": "es. 400",
+    "dosageUnit": "Unità di misura",
+    "dosageUnitPlaceholder": "es. mg, mcg, ml",
     "unitType": "Tipo di unità",
-    "unitsPerBox": "Unità per scatola",
+    "unitsPerBox": "{unit} per scatola",
     "unitsPerBoxPlaceholder": "es. 30",
     "reorderLeadDays": "Giorni anticipo riordino",
     "reorderLeadDaysPlaceholder": "Predefinito (7)",
@@ -87,11 +89,10 @@
   },
   "boxForm": {
     "createTitle": "Aggiungi scatola",
-    "createDescription": "Aggiungi una scatola per {name} per monitorare unità residue e scadenza.",
+    "createDescription": "Aggiungi una scatola per {name} per monitorare {unit} e scadenza.",
     "editTitle": "Modifica scatola",
-    "editDescription": "Aggiorna quantità, data di scadenza o stato per {name}.",
-    "initialUnits": "Unità iniziali",
-    "remainingUnits": "Unità residue",
+    "editDescription": "Aggiorna {unit}, data di scadenza o stato per {name}.",
+    "unitsPresent": "{unit} presenti",
     "expiresAt": "Data di scadenza",
     "status": "Stato",
     "notes": "Note",
@@ -105,8 +106,8 @@
     "dosageRequired": "Il dosaggio è obbligatorio.",
     "unitsPerBoxInvalid": "Inserisci un numero positivo di unità per scatola.",
     "reorderLeadDaysInvalid": "Inserisci un numero intero tra 1 e 365.",
-    "initialUnitsInvalid": "Inserisci un numero positivo di unità iniziali.",
-    "remainingUnitsInvalid": "Le unità residue devono essere comprese tra 0 e quelle iniziali.",
+    "quantityPositiveInvalid": "Inserisci una quantità maggiore di 0.",
+    "quantityNonNegativeInvalid": "La quantità non può essere negativa.",
     "expiresAtRequired": "Seleziona una data di scadenza valida.",
     "loadFailed": "Impossibile caricare i farmaci. Riprova.",
     "saveFailed": "Impossibile salvare le modifiche. Riprova.",

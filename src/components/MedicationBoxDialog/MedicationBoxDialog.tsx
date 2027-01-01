@@ -23,6 +23,10 @@ import {
 } from "@/components/ui/select";
 import { JsonApiClientError, jsonApiRequest } from "@/lib/jsonapi/client";
 import {
+  formatMedicationDisplayName,
+  getDisplayUnitKey,
+} from "@/lib/medications/format";
+import {
   BOX_STATUSES,
   type BoxStatus,
   type MedicationBoxView,
@@ -51,11 +55,15 @@ function MedicationBoxFormBody({
 }) {
   const t = useTranslations("Medications");
   const isEditing = box !== null;
-
-  const [initialUnits, setInitialUnits] = useState(
-    box ? String(box.initialUnits) : String(medication.unitsPerBox)
+  const unitLabel = t(`units.${getDisplayUnitKey(medication.unitType)}`);
+  const unitLabelLower = unitLabel.toLowerCase();
+  const displayName = formatMedicationDisplayName(
+    medication.name,
+    medication.dosage,
+    medication.dosageUnit
   );
-  const [remainingUnits, setRemainingUnits] = useState(
+
+  const [quantity, setQuantity] = useState(
     box ? String(box.remainingUnits) : String(medication.unitsPerBox)
   );
   const [expiresAt, setExpiresAt] = useState(
@@ -73,13 +81,15 @@ function MedicationBoxFormBody({
     if (isSubmitting) return;
 
     setSubmitError(null);
-    const validation = validateMedicationBoxFormValues({
-      initialUnits,
-      remainingUnits,
-      expiresAt,
-      status,
-      notes,
-    });
+    const validation = validateMedicationBoxFormValues(
+      {
+        quantity,
+        expiresAt,
+        status,
+        notes,
+      },
+      isEditing
+    );
 
     if (!validation.valid || !validation.parsed) {
       setErrors(validation.errors);
@@ -97,7 +107,16 @@ function MedicationBoxFormBody({
             data: {
               type: "medication-boxes",
               id: box.id,
-              attributes: validation.parsed,
+              attributes: {
+                initialUnits: Math.max(
+                  box.initialUnits,
+                  validation.parsed.quantity
+                ),
+                remainingUnits: validation.parsed.quantity,
+                expiresAt: validation.parsed.expiresAt,
+                status: validation.parsed.status,
+                notes: validation.parsed.notes,
+              },
             },
           },
         });
@@ -108,8 +127,8 @@ function MedicationBoxFormBody({
             data: {
               type: "medication-boxes",
               attributes: {
-                initialUnits: validation.parsed.initialUnits,
-                remainingUnits: validation.parsed.remainingUnits,
+                initialUnits: validation.parsed.quantity,
+                remainingUnits: validation.parsed.quantity,
                 expiresAt: validation.parsed.expiresAt,
                 notes: validation.parsed.notes,
               },
@@ -147,8 +166,14 @@ function MedicationBoxFormBody({
         </DialogTitle>
         <DialogDescription>
           {isEditing
-            ? t("boxForm.editDescription", { name: medication.name })
-            : t("boxForm.createDescription", { name: medication.name })}
+            ? t("boxForm.editDescription", {
+                name: displayName,
+                unit: unitLabelLower,
+              })
+            : t("boxForm.createDescription", {
+                name: displayName,
+                unit: unitLabelLower,
+              })}
         </DialogDescription>
       </DialogHeader>
 
@@ -164,55 +189,29 @@ function MedicationBoxFormBody({
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="box-initial-units" className="gap-1">
-            {t("boxForm.initialUnits")}
+          <Label htmlFor="box-quantity" className="gap-1">
+            {t("boxForm.unitsPresent", { unit: unitLabel })}
             <span className="text-destructive" aria-hidden="true">*</span>
           </Label>
           <Input
-            id="box-initial-units"
+            id="box-quantity"
             type="number"
-            min="0.5"
+            min={isEditing ? "0" : "0.5"}
             step="any"
-            value={initialUnits}
-            onChange={(event) => setInitialUnits(event.target.value)}
-            aria-invalid={Boolean(errors.initialUnits)}
+            value={quantity}
+            onChange={(event) => setQuantity(event.target.value)}
+            aria-invalid={Boolean(errors.quantity)}
             disabled={isSubmitting}
             className="h-9 tabular-nums"
             required
           />
-          {errors.initialUnits ? (
+          {errors.quantity ? (
             <p className="text-xs text-destructive">
-              {t(`errors.${errors.initialUnits}`)}
+              {t(`errors.${errors.quantity}`)}
             </p>
           ) : null}
         </div>
 
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="box-remaining-units" className="gap-1">
-            {t("boxForm.remainingUnits")}
-            <span className="text-destructive" aria-hidden="true">*</span>
-          </Label>
-          <Input
-            id="box-remaining-units"
-            type="number"
-            min="0"
-            step="any"
-            value={remainingUnits}
-            onChange={(event) => setRemainingUnits(event.target.value)}
-            aria-invalid={Boolean(errors.remainingUnits)}
-            disabled={isSubmitting}
-            className="h-9 tabular-nums"
-            required
-          />
-          {errors.remainingUnits ? (
-            <p className="text-xs text-destructive">
-              {t(`errors.${errors.remainingUnits}`)}
-            </p>
-          ) : null}
-        </div>
-      </div>
-
-      <div className="grid gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="box-expires-at" className="gap-1">
             {t("boxForm.expiresAt")}
@@ -234,34 +233,34 @@ function MedicationBoxFormBody({
             </p>
           ) : null}
         </div>
-
-        {isEditing ? (
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="box-status" className="gap-1">
-              {t("boxForm.status")}
-              <span className="text-destructive" aria-hidden="true">*</span>
-            </Label>
-            <Select
-              value={status}
-              onValueChange={(value) => {
-                if (value) setStatus(value as BoxStatus);
-              }}
-              disabled={isSubmitting}
-            >
-              <SelectTrigger id="box-status" className="h-9 w-full">
-                <SelectValue>{t(`boxStatus.${status}`)}</SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                {BOX_STATUSES.map((item) => (
-                  <SelectItem key={item} value={item}>
-                    {t(`boxStatus.${item}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        ) : null}
       </div>
+
+      {isEditing ? (
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="box-status" className="gap-1">
+            {t("boxForm.status")}
+            <span className="text-destructive" aria-hidden="true">*</span>
+          </Label>
+          <Select
+            value={status}
+            onValueChange={(value) => {
+              if (value) setStatus(value as BoxStatus);
+            }}
+            disabled={isSubmitting}
+          >
+            <SelectTrigger id="box-status" className="h-9 w-full">
+              <SelectValue>{t(`boxStatus.${status}`)}</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              {BOX_STATUSES.map((item) => (
+                <SelectItem key={item} value={item}>
+                  {t(`boxStatus.${item}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      ) : null}
 
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="box-notes">{t("boxForm.notes")}</Label>

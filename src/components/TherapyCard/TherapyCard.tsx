@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
+import { formatMedicationDisplayName } from "@/lib/medications/format";
 import { getTherapyLifecycleStatus } from "@/lib/therapies/coverage";
 import type {
   TherapyItemView,
@@ -257,14 +258,13 @@ export function TherapyCard({
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="truncate text-sm font-semibold text-foreground">
                           {medication
-                            ? medication.name
+                            ? formatMedicationDisplayName(
+                                medication.name,
+                                medication.dosage,
+                                medication.dosageUnit
+                              )
                             : t("card.unknownMedication")}
                         </span>
-                        {medication ? (
-                          <Badge variant="outline" className="h-5 text-[11px] font-normal">
-                            {medication.dosage}
-                          </Badge>
-                        ) : null}
                         {!item.isActive ? (
                           <Badge
                             variant="ghost"

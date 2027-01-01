@@ -11,7 +11,6 @@
   },
   "empty": {
     "title": "No medications yet",
-    "description": "Add your first medication to start tracking boxes, remaining units, and expiration dates.",
     "action": "Add first medication"
   },
   "noResults": {
@@ -20,6 +19,7 @@
     "clear": "Clear search"
   },
   "units": {
+    "tablet": "Tablets",
     "pill": "Pills",
     "capsule": "Capsules",
     "drop": "Drops",
@@ -73,9 +73,11 @@
     "activeIngredient": "Active ingredient",
     "activeIngredientPlaceholder": "e.g. Ibuprofen",
     "dosage": "Dosage",
-    "dosagePlaceholder": "e.g. 400 mg",
+    "dosagePlaceholder": "e.g. 400",
+    "dosageUnit": "Dosage unit",
+    "dosageUnitPlaceholder": "e.g. mg, mcg, ml",
     "unitType": "Unit type",
-    "unitsPerBox": "Units per box",
+    "unitsPerBox": "{unit} per box",
     "unitsPerBoxPlaceholder": "e.g. 30",
     "reorderLeadDays": "Reorder alert lead days",
     "reorderLeadDaysPlaceholder": "Default (7)",
@@ -87,11 +89,10 @@
   },
   "boxForm": {
     "createTitle": "Add box",
-    "createDescription": "Add a box for {name} to track remaining units and expiration date.",
+    "createDescription": "Add a box for {name} to track {unit} and expiration date.",
     "editTitle": "Edit box",
-    "editDescription": "Update stock quantity, expiration date, or status for {name}.",
-    "initialUnits": "Initial units",
-    "remainingUnits": "Remaining units",
+    "editDescription": "Update {unit}, expiration date, or status for {name}.",
+    "unitsPresent": "{unit} in box",
     "expiresAt": "Expiration date",
     "status": "Status",
     "notes": "Notes",
@@ -105,8 +106,8 @@
     "dosageRequired": "Dosage is required.",
     "unitsPerBoxInvalid": "Enter a positive number of units per box.",
     "reorderLeadDaysInvalid": "Enter a whole number between 1 and 365.",
-    "initialUnitsInvalid": "Enter a positive number of initial units.",
-    "remainingUnitsInvalid": "Remaining units must be between 0 and initial units.",
+    "quantityPositiveInvalid": "Enter a quantity greater than 0.",
+    "quantityNonNegativeInvalid": "Quantity cannot be negative.",
     "expiresAtRequired": "Select a valid expiration date.",
     "loadFailed": "Could not load medications. Please try again.",
     "saveFailed": "Could not save changes. Please try again.",

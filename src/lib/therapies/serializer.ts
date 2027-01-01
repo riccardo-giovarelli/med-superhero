@@ -237,6 +237,7 @@ export function deserializeTherapiesDocument(
         name: resource.attributes.name,
         activeIngredient: resource.attributes.activeIngredient,
         dosage: resource.attributes.dosage,
+        dosageUnit: resource.attributes.dosageUnit ?? null,
         unitType: resource.attributes.unitType,
         unitsPerBox: resource.attributes.unitsPerBox,
         reorderLeadDays: resource.attributes.reorderLeadDays,

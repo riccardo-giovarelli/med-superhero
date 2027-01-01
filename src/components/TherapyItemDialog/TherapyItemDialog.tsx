@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { JsonApiClientError, jsonApiRequest } from "@/lib/jsonapi/client";
+import { formatMedicationDisplayName } from "@/lib/medications/format";
 import {
   ISO_DAYS_OF_WEEK,
   TIME_SLOTS,
@@ -245,14 +246,22 @@ function TherapyItemFormBody({
           <SelectTrigger id="item-medication" className="h-9 w-full">
             <SelectValue placeholder={t("itemForm.medicationPlaceholder")}>
               {selectedMedication
-                ? `${selectedMedication.name} (${selectedMedication.dosage})`
+                ? formatMedicationDisplayName(
+                    selectedMedication.name,
+                    selectedMedication.dosage,
+                    selectedMedication.dosageUnit
+                  )
                 : t("itemForm.medicationPlaceholder")}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
             {medications.map((med) => (
               <SelectItem key={med.id} value={med.id}>
-                {med.name} ({med.dosage})
+                {formatMedicationDisplayName(
+                  med.name,
+                  med.dosage,
+                  med.dosageUnit
+                )}
               </SelectItem>
             ))}
           </SelectContent>

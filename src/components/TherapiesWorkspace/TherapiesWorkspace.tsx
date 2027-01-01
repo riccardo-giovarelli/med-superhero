@@ -29,6 +29,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { jsonApiRequest } from "@/lib/jsonapi/client";
 import type { JsonApiDocument } from "@/lib/jsonapi/types";
+import { formatMedicationDisplayName } from "@/lib/medications/format";
 import type { MedicationWithBoxes } from "@/lib/medications/types";
 import { computeMedicationCoverage } from "@/lib/therapies/coverage";
 import { deserializeTherapiesDocument } from "@/lib/therapies/serializer";
@@ -348,10 +349,11 @@ export function TherapiesWorkspace({
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold text-foreground">
-                          {entry.medicationName}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {entry.dosage}
+                          {formatMedicationDisplayName(
+                            entry.medicationName,
+                            entry.dosage,
+                            entry.dosageUnit
+                          )}
                         </p>
                       </div>
                       <Badge
@@ -428,7 +430,7 @@ export function TherapiesWorkspace({
 
       {therapies.length === 0 ? (
         <Card className="border-dashed">
-          <CardHeader className="items-center py-10 text-center">
+          <CardHeader className="items-center justify-items-center py-10 text-center">
             <span className="mb-2 flex size-12 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground">
               <ClipboardList className="size-6" aria-hidden="true" />
             </span>
@@ -448,7 +450,7 @@ export function TherapiesWorkspace({
         </Card>
       ) : filteredTherapies.length === 0 ? (
         <Card className="border-dashed">
-          <CardHeader className="items-center py-8 text-center">
+          <CardHeader className="items-center justify-items-center py-8 text-center">
             <CardTitle className="text-base">{t("noResults.title")}</CardTitle>
             <CardDescription>{t("noResults.description")}</CardDescription>
             <Button

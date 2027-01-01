@@ -118,6 +118,7 @@ export function computeMedicationCoverage(
       medicationId: medication.id,
       medicationName: medication.name,
       dosage: medication.dosage,
+      dosageUnit: medication.dosageUnit,
       unitType: medication.unitType,
       usableRemainingUnits,
       weeklyUsage: usage.weeklyUsage,

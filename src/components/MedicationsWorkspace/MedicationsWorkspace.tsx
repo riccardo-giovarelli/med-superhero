@@ -271,14 +271,11 @@ export function MedicationsWorkspace({
 
       {medications.length === 0 ? (
         <Card className="border-dashed">
-          <CardHeader className="items-center py-10 text-center">
+          <CardHeader className="items-center justify-items-center py-10 text-center">
             <span className="mb-2 flex size-12 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground">
               <Pill className="size-6" aria-hidden="true" />
             </span>
             <CardTitle className="text-lg">{t("empty.title")}</CardTitle>
-            <CardDescription className="max-w-md">
-              {t("empty.description")}
-            </CardDescription>
             <Button
               type="button"
               className="mt-4"
@@ -291,7 +288,7 @@ export function MedicationsWorkspace({
         </Card>
       ) : filteredMedications.length === 0 ? (
         <Card className="border-dashed">
-          <CardHeader className="items-center py-8 text-center">
+          <CardHeader className="items-center justify-items-center py-8 text-center">
             <CardTitle className="text-base">{t("noResults.title")}</CardTitle>
             <CardDescription>{t("noResults.description")}</CardDescription>
             <Button

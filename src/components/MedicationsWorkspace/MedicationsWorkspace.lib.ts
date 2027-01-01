@@ -2,6 +2,10 @@ import {
   isBoxExpired,
   isBoxExpiringSoon,
 } from "@/components/MedicationCard/MedicationCard.lib";
+import {
+  formatMedicationDisplayName,
+  formatMedicationDosage,
+} from "@/lib/medications/format";
 import type { MedicationWithBoxes } from "@/lib/medications/types";
 
 /** Filters medications by case-insensitive substring match against name, active ingredient, dosage, or notes. */
@@ -16,9 +20,15 @@ export function filterMedications(
 
   return medications.filter((medication) => {
     const haystack = [
+      formatMedicationDisplayName(
+        medication.name,
+        medication.dosage,
+        medication.dosageUnit
+      ),
       medication.name,
       medication.activeIngredient ?? "",
-      medication.dosage,
+      formatMedicationDosage(medication.dosage, medication.dosageUnit),
+      medication.dosageUnit ?? "",
       medication.notes ?? "",
     ]
       .join(" ")

@@ -111,6 +111,7 @@ export interface MedicationCoverageSummary {
   medicationId: string;
   medicationName: string;
   dosage: string;
+  dosageUnit: string | null;
   unitType: MedicationUnitType;
   usableRemainingUnits: number;
   weeklyUsage: number;

@@ -22,6 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { JsonApiClientError, jsonApiRequest } from "@/lib/jsonapi/client";
+import { getDisplayUnitKey } from "@/lib/medications/format";
 import {
   MEDICATION_UNIT_TYPES,
   type MedicationUnitType,
@@ -50,8 +51,9 @@ function MedicationFormBody({
     medication?.activeIngredient ?? ""
   );
   const [dosage, setDosage] = useState(medication?.dosage ?? "");
+  const [dosageUnit, setDosageUnit] = useState(medication?.dosageUnit ?? "");
   const [unitType, setUnitType] = useState<MedicationUnitType>(
-    medication?.unitType ?? "pill"
+    medication?.unitType ?? "tablet"
   );
   const [unitsPerBox, setUnitsPerBox] = useState(
     medication ? String(medication.unitsPerBox) : "30"
@@ -74,6 +76,7 @@ function MedicationFormBody({
       name,
       activeIngredient,
       dosage,
+      dosageUnit,
       unitType,
       unitsPerBox,
       reorderLeadDays,
@@ -196,6 +199,23 @@ function MedicationFormBody({
         </div>
 
         <div className="flex flex-col gap-1.5">
+          <Label htmlFor="med-dosage-unit">
+            {t("medicationForm.dosageUnit")}
+          </Label>
+          <Input
+            id="med-dosage-unit"
+            value={dosageUnit}
+            onChange={(event) => setDosageUnit(event.target.value)}
+            placeholder={t("medicationForm.dosageUnitPlaceholder")}
+            maxLength={30}
+            disabled={isSubmitting}
+            className="h-9"
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="flex flex-col gap-1.5">
           <Label htmlFor="med-unit-type" className="gap-1">
             {t("medicationForm.unitType")}
             <span className="text-destructive" aria-hidden="true">*</span>
@@ -219,26 +239,12 @@ function MedicationFormBody({
             </SelectContent>
           </Select>
         </div>
-      </div>
 
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor="med-active-ingredient">
-          {t("medicationForm.activeIngredient")}
-        </Label>
-        <Input
-          id="med-active-ingredient"
-          value={activeIngredient}
-          onChange={(event) => setActiveIngredient(event.target.value)}
-          placeholder={t("medicationForm.activeIngredientPlaceholder")}
-          disabled={isSubmitting}
-          className="h-9"
-        />
-      </div>
-
-      <div className="grid gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="med-units-per-box" className="gap-1">
-            {t("medicationForm.unitsPerBox")}
+            {t("medicationForm.unitsPerBox", {
+              unit: t(`units.${getDisplayUnitKey(unitType)}`),
+            })}
             <span className="text-destructive" aria-hidden="true">*</span>
           </Label>
           <Input
@@ -259,6 +265,22 @@ function MedicationFormBody({
               {t(`errors.${errors.unitsPerBox}`)}
             </p>
           ) : null}
+        </div>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="med-active-ingredient">
+            {t("medicationForm.activeIngredient")}
+          </Label>
+          <Input
+            id="med-active-ingredient"
+            value={activeIngredient}
+            onChange={(event) => setActiveIngredient(event.target.value)}
+            placeholder={t("medicationForm.activeIngredientPlaceholder")}
+            disabled={isSubmitting}
+            className="h-9"
+          />
         </div>
 
         <div className="flex flex-col gap-1.5">

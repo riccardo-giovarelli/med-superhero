@@ -1,3 +1,7 @@
+import {
+  formatMedicationDisplayName,
+  formatMedicationDosage,
+} from "@/lib/medications/format";
 import type { MedicationWithBoxes } from "@/lib/medications/types";
 import { isTherapyCurrentlyActive } from "@/lib/therapies/coverage";
 import type {
@@ -48,8 +52,13 @@ export function filterTherapies(
       const med = medicationsById.get(item.medicationId);
       if (!med) return false;
       return (
+        formatMedicationDisplayName(med.name, med.dosage, med.dosageUnit)
+          .toLowerCase()
+          .includes(normalized) ||
         med.name.toLowerCase().includes(normalized) ||
-        med.dosage.toLowerCase().includes(normalized)
+        formatMedicationDosage(med.dosage, med.dosageUnit)
+          .toLowerCase()
+          .includes(normalized)
       );
     });
   });

@@ -77,6 +77,7 @@ export async function createUserMedication(
       name: input.name,
       activeIngredient: input.activeIngredient ?? null,
       dosage: input.dosage,
+      dosageUnit: input.dosageUnit ?? null,
       unitType: input.unitType,
       unitsPerBox: input.unitsPerBox,
       reorderLeadDays: input.reorderLeadDays ?? null,
@@ -102,6 +103,7 @@ export async function updateUserMedication(
     updateData.activeIngredient = input.activeIngredient;
   }
   if (input.dosage !== undefined) updateData.dosage = input.dosage;
+  if (input.dosageUnit !== undefined) updateData.dosageUnit = input.dosageUnit;
   if (input.unitType !== undefined) updateData.unitType = input.unitType;
   if (input.unitsPerBox !== undefined) updateData.unitsPerBox = input.unitsPerBox;
   if (input.reorderLeadDays !== undefined) {
