@@ -5,7 +5,10 @@ import type {
 import type { StockStatus } from "./MedicationCard.type";
 
 const EXPIRING_WARNING_DAYS = 14;
+export const EXPIRY_TIER_COUNT = 4;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+export type ExpiryTierTone = "expired" | "critical" | "caution" | "good";
 
 /** Computes whole UTC days between today and an ISO `YYYY-MM-DD` date string. */
 export function getDaysUntilDate(isoDate: string): number {
@@ -58,6 +61,30 @@ export function getBoxProgressPercent(box: MedicationBoxView): number {
     0,
     Math.min(100, Math.round((box.remainingUnits / box.initialUnits) * 100))
   );
+}
+
+/**
+ * Maps a box's remaining days until expiration to a 4-segment discrete urgency meter
+ * (`0` = expired, `1` = ≤14d, `2` = 15–60d, `3` = 61–180d, `4` = >180d).
+ */
+export function getBoxExpiryTier(box: MedicationBoxView): {
+  level: number;
+  tone: ExpiryTierTone;
+} {
+  const days = getDaysUntilDate(box.expiresAt);
+  if (box.status === "expired" || days < 0) {
+    return { level: 0, tone: "expired" };
+  }
+  if (days <= EXPIRING_WARNING_DAYS) {
+    return { level: 1, tone: "critical" };
+  }
+  if (days <= 60) {
+    return { level: 2, tone: "caution" };
+  }
+  if (days <= 180) {
+    return { level: 3, tone: "good" };
+  }
+  return { level: 4, tone: "good" };
 }
 
 /** Aggregates usable units, active box count, earliest expiry date, and overall stock badge status. */

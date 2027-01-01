@@ -8,13 +8,6 @@ export interface MedicationBoxFormValues {
   notes: string;
 }
 
-/** Returns an ISO date string defaulting to one year from today for new medication boxes. */
-export function getDefaultExpiryDate(): string {
-  const date = new Date();
-  date.setFullYear(date.getFullYear() + 1);
-  return date.toISOString().slice(0, 10);
-}
-
 /**
  * Validates box form fields before sending a JSON:API payload.
  * Requires a strictly positive quantity when creating a box and allows `0` when editing.

@@ -32,10 +32,7 @@ import {
   type MedicationBoxView,
   type MedicationWithBoxes,
 } from "@/lib/medications/types";
-import {
-  getDefaultExpiryDate,
-  validateMedicationBoxFormValues,
-} from "./MedicationBoxDialog.lib";
+import { validateMedicationBoxFormValues } from "./MedicationBoxDialog.lib";
 import type {
   MedicationBoxDialogProps,
   MedicationBoxFormErrors,
@@ -66,9 +63,7 @@ function MedicationBoxFormBody({
   const [quantity, setQuantity] = useState(
     box ? String(box.remainingUnits) : String(medication.unitsPerBox)
   );
-  const [expiresAt, setExpiresAt] = useState(
-    box?.expiresAt ?? getDefaultExpiryDate()
-  );
+  const [expiresAt, setExpiresAt] = useState(box?.expiresAt ?? "");
   const [status, setStatus] = useState<BoxStatus>(box?.status ?? "active");
   const [notes, setNotes] = useState(box?.notes ?? "");
   const [errors, setErrors] = useState<MedicationBoxFormErrors>({});
